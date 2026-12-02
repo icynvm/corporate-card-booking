@@ -293,17 +293,19 @@ export default function AdminPage() {
                 >
                     Data Analytics
                 </button>
-                <button
-                    onClick={() => setActiveTab("roles")}
-                    className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${activeTab === "roles" ? "bg-brand-50 text-brand-700" : "text-gray-500 hover:bg-gray-50 hover:text-gray-800"}`}
-                >
-                    User Roles
-                </button>
+                {currentUserRole === "admin" && (
+                    <button
+                        onClick={() => setActiveTab("roles")}
+                        className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${activeTab === "roles" ? "bg-brand-50 text-brand-700" : "text-gray-500 hover:bg-gray-50 hover:text-gray-800"}`}
+                    >
+                        จัดการผู้ใช้
+                    </button>
+                )}
             </div>
 
             {/* Tab Switching Body */}
             {activeTab === "analytics" && <AnalyticsTab requests={requests} />}
-            {activeTab === "roles" && <UserRolesTab addToast={addToast} />}
+            {activeTab === "roles" && currentUserRole === "admin" && <UserRolesTab addToast={addToast} />}
             {activeTab === "requests" && (
                 <>
                     {/* KPI Summary Row (Clickable to Filter) */}

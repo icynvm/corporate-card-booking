@@ -7,29 +7,33 @@ export async function POST(req: NextRequest) {
         const supabase = createServerSupabase();
         const { email, password } = await req.json();
 
-        if (!email || !password) {
+        if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
             return NextResponse.json({ error: "Email and password are required" }, { status: 400 });
         }
 
         // Get profile
-        const { data: profile } = await supabase
+        const { data: profile, error } = await supabase
             .from("profiles")
             .select("*")
-            .eq("email", email.toLowerCase())
+            .eq("email", email.trim().toLowerCase())
             .maybeSingle();
 
+        if (error) throw error;
         if (!profile) {
             return NextResponse.json({ error: "No account found with this email." }, { status: 404 });
-        }
-
-        if (!profile.email_verified) {
-            return NextResponse.json({ error: "Please verify your email first. Check your inbox for the OTP code." }, { status: 403 });
         }
 
         // Verify password
         const valid = await verifyPassword(password, profile.password_hash);
         if (!valid) {
             return NextResponse.json({ error: "Incorrect password." }, { status: 401 });
+        }
+
+        if (profile.email_verified !== true) {
+            return NextResponse.json(
+                { code: "ACCOUNT_PENDING_APPROVAL", error: "Your account is waiting for administrator approval" },
+                { status: 403 },
+            );
         }
 
         // Create session

@@ -10,6 +10,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 export function createServerSupabase() {
     return createClient(
         supabaseUrl,
-        process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseAnonKey || "dummy"
+        process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseAnonKey || "dummy",
+        { global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) } },
     );
 }

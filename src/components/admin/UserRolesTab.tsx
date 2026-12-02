@@ -6,13 +6,16 @@ import { Profile } from "@/lib/types";
 import { AlertSeverity } from "@/components/ui/MuiAlert";
 import { Modal } from "@/components/ui/Modal";
 
+type ManagedUser = Profile & { account_approved: boolean };
+
 export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertSeverity) => void }) {
-    const [users, setUsers] = useState<Profile[]>([]);
+    const [users, setUsers] = useState<ManagedUser[]>([]);
     const [loading, setLoading] = useState(true);
     const [updatingId, setUpdatingId] = useState<string | null>(null);
     const [selectedUser, setSelectedUser] = useState<Profile | null>(null);
     const [newPassword, setNewPassword] = useState("");
     const [resettingPassword, setResettingPassword] = useState(false);
+    const [approvingId, setApprovingId] = useState<string | null>(null);
 
     const fetchUsers = async () => {
         try {
@@ -33,6 +36,21 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
     useEffect(() => {
         fetchUsers();
     }, []);
+
+    const handleApprove = async (user: ManagedUser) => {
+        if (!window.confirm(`อนุมัติบัญชี ${user.email} ให้เข้าสู่ระบบได้หรือไม่?`)) return;
+        setApprovingId(user.id);
+        try {
+            const response = await fetch(`/api/users/${user.id}/approve`, { method: "PATCH" });
+            if (!response.ok) throw new Error("Account approval failed");
+            setUsers(current => current.map(entry => entry.id === user.id ? { ...entry, account_approved: true } : entry));
+            addToast("อนุมัติบัญชีแล้ว", "success");
+        } catch {
+            addToast("อนุมัติบัญชีไม่สำเร็จ กรุณาลองอีกครั้ง", "error");
+        } finally {
+            setApprovingId(null);
+        }
+    };
 
     const handleRoleChange = async (userId: string, newRole: string) => {
         setUpdatingId(userId);
@@ -100,6 +118,9 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
 
     return (
         <div className="space-y-4">
+            <p className="text-sm text-gray-600 dark:text-gray-300" aria-live="polite">
+                รออนุมัติ {users.filter(user => !user.account_approved).length} บัญชี
+            </p>
             <GlassCard className="!p-0 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
@@ -109,6 +130,7 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
                                 <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Email</th>
                                 <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Department</th>
                                 <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Role</th>
+                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300">สถานะบัญชี</th>
                                 <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Actions</th>
                             </tr>
                         </thead>
@@ -137,18 +159,37 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
                                         </select>
                                     </td>
                                     <td className="px-5 py-4">
-                                        <button
-                                            onClick={() => setSelectedUser(user)}
-                                            className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors"
-                                        >
-                                            Reset Password
-                                        </button>
+                                        <span className={user.account_approved ? "status-approved" : "status-pending"}>
+                                            {user.account_approved ? "เปิดใช้งาน" : "รออนุมัติ"}
+                                        </span>
+                                    </td>
+                                    <td className="px-5 py-4">
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            {!user.account_approved && (
+                                                <button
+                                                    type="button"
+                                                    aria-label={`อนุมัติบัญชี ${user.email}`}
+                                                    onClick={() => handleApprove(user)}
+                                                    disabled={approvingId !== null}
+                                                    className="btn-primary !px-3 !py-2 !text-xs whitespace-nowrap"
+                                                >
+                                                    {approvingId === user.id ? "กำลังอนุมัติ…" : "อนุมัติบัญชี"}
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={() => setSelectedUser(user)}
+                                                className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors"
+                                            >
+                                                Reset Password
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
                             {users.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="px-5 py-12 text-center text-gray-400 dark:text-gray-300 text-sm">
+                                    <td colSpan={6} className="px-5 py-12 text-center text-gray-400 dark:text-gray-300 text-sm">
                                         No users found.
                                     </td>
                                 </tr>

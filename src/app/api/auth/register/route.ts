@@ -1,115 +1,57 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { createServerSupabase } from "@/lib/supabase";
-import { hashPassword, generateOTP, sendOTPEmail } from "@/lib/session";
+import { hashPassword } from "@/lib/session";
+
+const registrationSchema = z.object({
+    name: z.string().trim().min(1, "Full name is required"),
+    email: z.string().trim().email("Valid email is required").toLowerCase(),
+    password: z.string().min(6, "Password must be at least 6 characters"),
+    department: z.string().trim().min(1, "Department is required"),
+});
 
 export async function POST(req: NextRequest) {
     try {
+        const input = registrationSchema.safeParse(await req.json());
+        if (!input.success) {
+            return NextResponse.json({ error: input.error.issues[0].message }, { status: 400 });
+        }
+
+        const { name, email, password, department } = input.data;
         const supabase = createServerSupabase();
-        const { name, email, password, department } = await req.json();
-
-        if (!name || !email || !password || !department) {
-            return NextResponse.json({ error: "All fields are required" }, { status: 400 });
-        }
-
-        if (password.length < 6) {
-            return NextResponse.json({ error: "Password must be at least 6 characters" }, { status: 400 });
-        }
-
-        // Check if email already exists
-        const { data: existing } = await supabase
+        const { data: existing, error: lookupError } = await supabase
             .from("profiles")
-            .select("id, email_verified")
-            .eq("email", email.toLowerCase())
+            .select("id")
+            .eq("email", email)
             .maybeSingle();
+        if (lookupError) throw lookupError;
 
-        if (existing && existing.email_verified) {
-            return NextResponse.json({ error: "An account with this email already exists and is verified. Please login instead." }, { status: 409 });
+        if (existing) {
+            return NextResponse.json({ error: "An account with this email already exists" }, { status: 409 });
         }
 
-        // Hash password
-        const password_hash = await hashPassword(password);
+        const { data: profile, error: createError } = await supabase
+            .from("profiles")
+            .insert({
+                name,
+                email,
+                department,
+                password_hash: await hashPassword(password),
+                role: "user",
+                // The existing column now serves as the account activation flag.
+                email_verified: false,
+            })
+            .select("id")
+            .single();
 
-        let profileId: string;
-
-        if (existing && !existing.email_verified) {
-            // Update unverified existing profile
-            const { data: updated, error: updateError } = await supabase
-                .from("profiles")
-                .update({
-                    name,
-                    password_hash,
-                    department,
-                })
-                .eq("id", existing.id)
-                .select()
-                .single();
-            
-            if (updateError) throw new Error(`Failed to update profile: ${updateError.message}`);
-            profileId = updated.id;
-        } else {
-            // Create profile (not yet verified)
-            const { data: profile, error: createError } = await supabase
-                .from("profiles")
-                .insert({
-                    name,
-                    email: email.toLowerCase(),
-                    password_hash,
-                    department,
-                    role: "user",
-                    email_verified: false,
-                })
-                .select()
-                .single();
-
-            if (createError) throw new Error(`Failed to create profile: ${createError.message}`);
-            profileId = profile.id;
+        if (createError?.code === "23505") {
+            return NextResponse.json({ error: "An account with this email already exists" }, { status: 409 });
         }
+        if (createError) throw createError;
 
-        // Generate and store OTP
-        const code = generateOTP();
-        await supabase.from("otp_codes").insert({
-            email: email.toLowerCase(),
-            code,
-            expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
-        });
-
-        // Send OTP via Resend
-        const { data: emailSettings } = await supabase
-            .from("app_settings")
-            .select("key, value")
-            .in("key", ["SENDER_EMAIL", "RESEND_API_KEY"]);
-        
-        const settingsMap = (emailSettings || []).reduce((acc: any, curr) => {
-            acc[curr.key] = curr.value;
-            return acc;
-        }, {});
-
-        console.log("Registration API DEBUG:", {
-            emailSettings,
-            SENDER_EMAIL_from_db: settingsMap.SENDER_EMAIL,
-            RESEND_KEY_exists: !!settingsMap.RESEND_API_KEY
-        });
-        
-        const result = await sendOTPEmail(
-            email.toLowerCase(), 
-            code, 
-            name, 
-            settingsMap.SENDER_EMAIL,
-            settingsMap.RESEND_API_KEY
-        );
-
-        return NextResponse.json({
-            success: true,
-            message: "Account created. Check your email for the verification code.",
-            profileId: profileId,
-            ...(result.dev ? { devCode: code } : {}),
-        });
-    } catch (error: any) {
-        console.error("Full Registration Error:", {
-            message: error.message,
-            stack: error.stack,
-            error
-        });
-        return NextResponse.json({ error: error.message || "Registration failed" }, { status: 500 });
+        return NextResponse.json({ success: true, status: "PENDING_APPROVAL", profileId: profile.id });
+    } catch (error) {
+        console.error("Registration failed:", error);
+        return NextResponse.json({ error: "Registration failed" }, { status: 500 });
     }
 }

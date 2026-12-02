@@ -24,12 +24,16 @@ export async function GET(req: NextRequest) {
         
         const { data, error } = await supabase
             .from("profiles")
-            .select("*")
+            .select("id,name,email,department,contact_no,role,created_at,email_verified")
+            .order("email_verified", { ascending: true, nullsFirst: true })
             .order("created_at", { ascending: false });
 
         if (error) throw error;
         
-        return NextResponse.json(data || []);
+        return NextResponse.json((data || []).map(({ email_verified, ...profile }) => ({
+            ...profile,
+            account_approved: email_verified === true,
+        })));
     } catch (error) {
         console.error("Failed to fetch users:", error);
         return NextResponse.json(
