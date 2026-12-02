@@ -12,7 +12,7 @@ function getSession(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || (session.role !== "admin" && session.role !== "manager")) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -107,7 +107,7 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || (session.role !== "admin" && session.role !== "manager")) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

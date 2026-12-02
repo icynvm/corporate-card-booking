@@ -49,17 +49,15 @@ export default function LoginPage() {
             <section className="glass-card w-full max-w-[400px] p-6 sm:p-8" aria-labelledby="sign-in-heading">
                 <div className="mb-6 flex items-center gap-3">
                     <Image src={logo} alt="IMPACT" sizes="120px" priority className="h-auto w-24 object-contain dark:rounded-sm dark:bg-white dark:p-1" />
-                    <span className="border-l pl-3 text-sm font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-200">Corporate Card</span>
                 </div>
                 <h1 id="sign-in-heading" className="text-2xl">เข้าสู่ระบบ</h1>
-                <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">ใช้บัญชีที่ลงทะเบียนไว้เพื่อจัดการคำขอใช้บัตร</p>
                 <form onSubmit={handleLogin} className="mt-5 space-y-4">
                     {error && (
                         <div role="alert" className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl text-sm">{error}</div>
                     )}
 
                     <div>
-                        <label htmlFor="login-email" className="label-text">อีเมลที่ทำงาน</label>
+                        <label htmlFor="login-email" className="label-text">อีเมล</label>
                         <input
                             id="login-email"
                             type="email"
@@ -67,7 +65,6 @@ export default function LoginPage() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             className="input-field"
-                            placeholder="name@example.com"
                             required
                         />
                     </div>

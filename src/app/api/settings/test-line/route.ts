@@ -10,7 +10,7 @@ function getSession(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || session.role !== "admin") {
             return NextResponse.json({ error: "Admin access required" }, { status: 403 });
         }

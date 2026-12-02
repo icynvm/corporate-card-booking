@@ -12,7 +12,7 @@ const MAX_FILES = 3;
 
 export async function POST(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         const supabase = createServerSupabase();
         const formData = await req.formData();
         const id = (formData.get("id") || formData.get("requestId")) as string;
@@ -173,7 +173,7 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         const supabase = createServerSupabase();
         const { receiptId, status } = await req.json();
 

@@ -10,7 +10,7 @@ function getSession(req: NextRequest) {
 
 export async function GET(request: NextRequest) {
     try {
-        const session = getSession(request);
+        const session = await getSession(request);
         if (!session) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

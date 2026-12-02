@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
     try {
         // 1. Get current session
         const token = req.cookies.get(getSessionCookieName())?.value;
-        const session = token ? parseSessionToken(token) : null;
+        const session = token ? await parseSessionToken(token) : null;
         
         if (!session) {
             return NextResponse.redirect(new URL("/login", req.nextUrl.origin));

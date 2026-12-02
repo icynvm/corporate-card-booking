@@ -13,7 +13,7 @@ function getSession(req: NextRequest) {
 // GET: Fetch audit logs
 export async function GET(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || (session.role !== "admin" && session.role !== "manager")) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

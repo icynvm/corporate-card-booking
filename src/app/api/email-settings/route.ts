@@ -11,7 +11,7 @@ function getSession(req: NextRequest) {
 // GET: Fetch email settings
 export async function GET(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || session.role !== "admin") {
             return NextResponse.json({ error: "Admin access required" }, { status: 403 });
         }
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
 // PUT: Update email settings
 export async function PUT(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || session.role !== "admin") {
             return NextResponse.json({ error: "Admin access required" }, { status: 403 });
         }

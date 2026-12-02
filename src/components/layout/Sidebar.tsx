@@ -43,10 +43,9 @@ const navItems = [
 interface SidebarProps {
     isOpen: boolean;
     onClose: () => void;
-    drawerOnly?: boolean;
 }
 
-export function Sidebar({ isOpen, onClose, drawerOnly = false }: SidebarProps) {
+export function Sidebar({ isOpen, onClose }: SidebarProps) {
     const pathname = usePathname();
     const router = useRouter();
     const [userName, setUserName] = useState("Loading...");
@@ -99,19 +98,18 @@ export function Sidebar({ isOpen, onClose, drawerOnly = false }: SidebarProps) {
         <>
             {isOpen && (
                 <div
-                    className={`fixed inset-0 z-40 bg-gray-950/40 ${drawerOnly ? "" : "lg:hidden"}`}
+                    className="fixed inset-0 z-40 bg-gray-950/40"
                     onClick={onClose}
                 />
             )}
 
-            <aside id="app-sidebar" onKeyDown={event => { if (isOpen && event.key === "Escape") onClose(); }} className={`fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col border-r bg-white transition-transform duration-200 dark:border-gray-700 dark:bg-gray-900 ${drawerOnly ? "" : "lg:visible lg:translate-x-0"} ${isOpen ? "visible translate-x-0" : "invisible -translate-x-full"}`}>
+            <aside id="app-sidebar" onKeyDown={event => { if (isOpen && event.key === "Escape") onClose(); }} className={`fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col border-r bg-white transition-transform duration-200 dark:border-gray-700 dark:bg-gray-900 ${isOpen ? "visible translate-x-0" : "invisible -translate-x-full"}`}>
                 {/* Logo Header */}
                 <div className="flex min-h-24 items-center justify-between border-b px-4 dark:border-gray-700">
                     <div className="flex items-center gap-3">
                         <Image src={IMPACT_LOGO_BASE64} alt="IMPACT" width={120} height={40} className="h-7 w-auto object-contain dark:rounded-sm dark:bg-white dark:px-1" />
-                        <span className="text-sm font-semibold">Corporate Card Booking</span>
                     </div>
-                    <button ref={closeButton} type="button" aria-label={drawerOnly ? "ปิดเมนู" : "Close navigation"} onClick={onClose} className={`rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 ${drawerOnly ? "" : "lg:hidden"}`}>
+                    <button ref={closeButton} type="button" aria-label="ปิดเมนู" onClick={onClose} className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:text-gray-300 dark:hover:bg-gray-800">
                         <svg xmlns="http://www.w3.org/2000/svg" className="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>

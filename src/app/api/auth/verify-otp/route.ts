@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabase } from "@/lib/supabase";
-import { createSessionToken, getSessionCookieName } from "@/lib/session";
+import { createSessionToken, getSessionCookieName, SESSION_MAX_AGE } from "@/lib/session";
 
 export async function POST(req: NextRequest) {
     try {
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
         }
 
         // Create session token
-        const token = createSessionToken({
+        const token = await createSessionToken({
             id: profile.id,
             email: profile.email,
             role: profile.role,
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             path: "/",
-            maxAge: 7 * 24 * 60 * 60,
+            maxAge: SESSION_MAX_AGE,
         });
 
         return response;

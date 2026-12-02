@@ -14,7 +14,7 @@ function getSession(req: NextRequest) {
 // GET: Fetch all users (profiles)
 export async function GET(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         // Only allow admins to fetch all users
         if (!session || session.role !== "admin") {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

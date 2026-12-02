@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ user: null }, { status: 401 });
     }
 
-    const session = parseSessionToken(token);
+    const session = await parseSessionToken(token);
     if (!session) {
         return NextResponse.json({ user: null }, { status: 401 });
     }

@@ -14,7 +14,7 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const requestId = params.id;
@@ -47,7 +47,7 @@ export async function DELETE(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || session.role !== "admin") {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -104,7 +104,7 @@ export async function PUT(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -124,21 +124,43 @@ export async function PUT(
             start_date, 
             end_date, 
             fullName, 
+            full_name = fullName,
+            department,
+            project_id,
             promotional_channels, 
             bookingDate, 
             effectiveDate,
+            booking_date = bookingDate,
+            effective_date = effectiveDate,
             req_id,
             account_code,
+            event_id,
             event_details,
             credit_card_no
         } = await req.json();
 
         const supabase = createServerSupabase();
 
-        const updatePayload: any = {};
+        const { data: currentRequest, error: lookupError } = await supabase
+            .from("requests")
+            .select("user_id")
+            .eq("id", requestId)
+            .single();
+
+        if (lookupError && lookupError.code !== "PGRST116") throw lookupError;
+        if (!currentRequest) {
+            return NextResponse.json({ error: "Request not found" }, { status: 404 });
+        }
+        if (session.role !== "admin" && session.role !== "manager" && currentRequest.user_id !== session.pid) {
+            return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
+
+        const updatePayload: Record<string, unknown> = {};
         if (objective !== undefined) updatePayload.objective = cleanText(objective);
         if (project_name !== undefined) updatePayload.project_name = cleanText(project_name);
-        if (fullName !== undefined) updatePayload.full_name = cleanText(fullName);
+        if (full_name !== undefined) updatePayload.full_name = full_name === null ? null : cleanText(full_name);
+        if (department !== undefined) updatePayload.department = department === null ? null : cleanText(department);
+        if (project_id !== undefined) updatePayload.project_id = project_id || null;
         if (amount !== undefined) updatePayload.amount = typeof amount === "string" ? parseFloat(amount) : amount;
         if (contact_no !== undefined) updatePayload.contact_no = cleanText(contact_no);
         if (email !== undefined) updatePayload.email = cleanText(email);
@@ -146,17 +168,16 @@ export async function PUT(
         if (start_date !== undefined) updatePayload.start_date = start_date;
         if (end_date !== undefined) updatePayload.end_date = end_date;
         if (promotional_channels !== undefined) updatePayload.promotional_channels = promotional_channels;
-        if (bookingDate !== undefined) updatePayload.booking_date = bookingDate;
-        if (effectiveDate !== undefined) updatePayload.effective_date = effectiveDate;
+        if (booking_date !== undefined) updatePayload.booking_date = booking_date || null;
+        if (effective_date !== undefined) updatePayload.effective_date = effective_date || null;
         if (req_id !== undefined) updatePayload.req_id = req_id; // This is the REQ-XXXX identifier
-        if (account_code !== undefined) updatePayload.account_code = account_code;
+        const firstEvent = Array.isArray(event_details) ? event_details[0] : undefined;
+        const primaryEventId = firstEvent?.eventId ?? firstEvent?.reqId ?? event_id;
+        const primaryAccountCode = firstEvent?.accountCode ?? account_code;
+        if (primaryEventId !== undefined) updatePayload.event_id = primaryEventId || null;
+        if (primaryAccountCode !== undefined) updatePayload.account_code = primaryAccountCode || null;
         if (event_details !== undefined) {
             updatePayload.event_details = event_details;
-            // Map the first one to event_id (Master ID) and account_code for indexing
-            if (Array.isArray(event_details) && event_details.length > 0) {
-                updatePayload.event_id = event_details[0].reqId; // Master ID from form field 'reqId'
-                updatePayload.account_code = event_details[0].accountCode;
-            }
         }
         if (credit_card_no !== undefined) updatePayload.credit_card_no = credit_card_no;
 

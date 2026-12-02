@@ -14,7 +14,7 @@ export async function POST(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         const supabase = createServerSupabase();
         const formData = await req.formData();
         const file = formData.get("file") as File;

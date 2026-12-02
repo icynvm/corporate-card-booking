@@ -11,7 +11,7 @@ export async function GET(
     try {
         const token = req.cookies.get(getSessionCookieName())?.value;
         if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-        const session = parseSessionToken(token);
+        const session = await parseSessionToken(token);
         if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const supabase = createServerSupabase();

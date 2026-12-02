@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
 // POST: Create a new project
 export async function POST(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         const body = await req.json();
         const supabase = createServerSupabase();
 
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || (session.role !== "admin" && session.role !== "manager")) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
@@ -139,7 +139,7 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         if (!session || (session.role !== "admin" && session.role !== "manager")) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

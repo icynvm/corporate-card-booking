@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 export async function POST(req: NextRequest) {
   try {
     const token = req.cookies.get(getSessionCookieName())?.value;
-    const session = token ? parseSessionToken(token) : null;
+    const session = token ? await parseSessionToken(token) : null;
     if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const formData = await req.formData();

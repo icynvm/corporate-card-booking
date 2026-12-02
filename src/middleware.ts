@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { parseSessionToken } from "@/lib/session";
+import { getSessionCookieName, parseSessionToken } from "@/lib/session";
 
 // In-memory rate limiter (per Edge container instance)
 const rateLimitMap = new Map<string, { count: number; timestamp: number }>();
@@ -26,16 +26,16 @@ export async function middleware(request: NextRequest) {
     }
 
     // 2. Session Authentication
-    const sessionCookie = request.cookies.get("cc_session")?.value;
+    const sessionCookie = request.cookies.get(getSessionCookieName())?.value;
 
     if (!sessionCookie) {
         return NextResponse.redirect(new URL("/login", request.url));
     }
 
-    const payload = parseSessionToken(sessionCookie);
+    const payload = await parseSessionToken(sessionCookie);
     if (!payload) {
         const response = NextResponse.redirect(new URL("/login", request.url));
-        response.cookies.set("cc_session", "", { maxAge: 0 });
+        response.cookies.set(getSessionCookieName(), "", { path: "/", maxAge: 0 });
         return response;
     }
 

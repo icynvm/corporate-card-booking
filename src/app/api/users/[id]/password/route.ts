@@ -14,7 +14,7 @@ export async function PATCH(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = getSession(req);
+        const session = await getSession(req);
         // Only admins can reset passwords
         if (!session || session.role !== "admin") {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
