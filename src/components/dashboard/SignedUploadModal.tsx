@@ -81,17 +81,17 @@ export function SignedUploadModal({ isOpen, onClose, request, onSuccess }: Signe
         <Modal isOpen={isOpen} onClose={onClose} title="Upload Signed Document">
             <>
                 {uploaded ? (
-                    <div className="text-center py-8 animate-slide-up">
+                    <div className="text-center py-8">
                         <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="20 6 9 17 4 12" />
                             </svg>
                         </div>
                         <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1">Upload Successful!</h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">The signed document has been saved.</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-300">The signed document has been saved.</p>
                     </div>
                 ) : uploading ? (
-                    <div className="text-center py-10 animate-slide-up">
+                    <div className="text-center py-10">
                         <div className="w-16 h-16 rounded-full bg-brand-50 flex items-center justify-center mx-auto mb-5">
                             <svg className="animate-spin w-8 h-8 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
@@ -102,13 +102,13 @@ export function SignedUploadModal({ isOpen, onClose, request, onSuccess }: Signe
                         <div className="max-w-xs mx-auto mb-4">
                             <div className="w-full bg-gray-100 dark:bg-gray-800/80 rounded-full h-2">
                                 <div 
-                                    className="bg-brand-600 h-2 rounded-full transition-all duration-300" 
+                                    className="bg-brand-600 h-2 rounded-full transition-colors duration-300"
                                     style={{ width: `${uploadProgress}%` }}
                                 />
                             </div>
-                            <p className="text-xs text-brand-600 mt-2 font-mono font-bold">{Math.floor(uploadProgress)}%</p>
+                            <p className="text-xs text-brand-600 mt-2 font-mono font-semibold">{Math.floor(uploadProgress)}%</p>
                         </div>
-                        <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                        <p className="text-sm text-gray-400 dark:text-gray-300">
                             {uploadProgress < 40 ? "Reading file contents..." : 
                              uploadProgress < 80 ? "Uploading to secured storage..." : 
                              "Filing approval records..."}
@@ -120,22 +120,22 @@ export function SignedUploadModal({ isOpen, onClose, request, onSuccess }: Signe
                     {request && (
                         <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-4 space-y-2">
                             <div className="flex justify-between items-center text-sm">
-                                <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Request</span>
+                                <span className="text-gray-400 dark:text-gray-300">Request</span>
                                 <span className="font-mono font-semibold text-brand-600">
                                     {request.event_id}
                                 </span>
                             </div>
                             <div>
-                                <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-0.5 block">Objective</label>
+                                <label className="text-xs font-semibold text-gray-500 dark:text-gray-300 mb-0.5 block">Objective</label>
                                 <p className="text-sm text-gray-800 dark:text-gray-100">{request.objective}</p>
                             </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-0.5 block">Project</label>
+                                    <label className="text-xs font-semibold text-gray-500 dark:text-gray-300 mb-0.5 block">Project</label>
                                     <p className="text-sm text-gray-800 dark:text-gray-100 truncate">{request.project_name}</p>
                                 </div>
                                 <div>
-                                    <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-0.5 block">Amount</label>
+                                    <label className="text-xs font-semibold text-gray-500 dark:text-gray-300 mb-0.5 block">Amount</label>
                                     <p className="text-sm font-semibold text-gray-900 dark:text-gray-50">THB {request.amount?.toLocaleString()}</p>
                                 </div>
                             </div>
@@ -146,7 +146,7 @@ export function SignedUploadModal({ isOpen, onClose, request, onSuccess }: Signe
                         <label className="label-text mb-1 block">Signed Document</label>
                         {/* File Upload Dropzone */}
                         <div
-                            className={`border-2 border-dashed rounded-xl p-6 text-center transition-all cursor-pointer bg-white dark:bg-gray-800 ${file
+                            className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors cursor-pointer bg-white dark:bg-gray-800 ${file
                                 ? "border-brand-300"
                                 : "border-gray-200 hover:border-brand-200"
                                 }`}
@@ -159,14 +159,14 @@ export function SignedUploadModal({ isOpen, onClose, request, onSuccess }: Signe
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">{file.name}</p>
-                                        <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                                        <p className="text-xs text-gray-400 dark:text-gray-300">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                                     </div>
-                                    <button onClick={(e) => { e.stopPropagation(); setFile(null); }} className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 hover:text-red-500">โ•</button>
+                                    <button onClick={(e) => { e.stopPropagation(); setFile(null); }} className="text-gray-400 dark:text-gray-300 hover:text-red-500">โ•</button>
                                 </div>
                             ) : (
                                 <div>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 font-medium">Click to upload signed form</p>
-                                    <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">PDF, JPEG or PNG (max 2MB)</p>
+                                    <p className="text-sm text-gray-500 dark:text-gray-300 font-medium">Click to upload signed form</p>
+                                    <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">PDF, JPEG or PNG (max 2MB)</p>
                                 </div>
                             )}
                         </div>

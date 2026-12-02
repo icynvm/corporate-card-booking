@@ -130,10 +130,10 @@ export default function EmailSettingsPage() {
     return (
         <div className="max-w-2xl mx-auto space-y-8">
             <div>
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                    Notification <span className="gradient-text">Settings</span>
+                <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                    Notification Settings
                 </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-gray-300">
                     Configure Email (Resend) and LINE Messaging for request alerts.
                 </p>
             </div>
@@ -145,7 +145,7 @@ export default function EmailSettingsPage() {
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                         </svg>
-                        <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 text-sm">Loading settings...</p>
+                        <p className="text-gray-400 dark:text-gray-300 text-sm">Loading settings...</p>
                     </div>
                 ) : (
                     <form onSubmit={handleSave} className="space-y-6">
@@ -173,7 +173,7 @@ export default function EmailSettingsPage() {
                                 className="input-field"
                                 placeholder="manager@company.com (separate multiple with commas)"
                             />
-                            <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">
+                            <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">
                                 The primary recipient email(s) for request notifications. Separate multiple with commas.
                             </p>
                         </div>
@@ -193,10 +193,10 @@ export default function EmailSettingsPage() {
                                 className="input-field"
                                 placeholder="Corporate Card <noreply@yourdomain.com>"
                             />
-                            <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">
+                            <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">
                                 The email address used to send notifications and OTPs. This <strong>must</strong> use a domain verified on your Resend account.
                             </p>
-                            <p className="text-[10px] text-brand-400 mt-0.5">
+                            <p className="text-xs text-brand-400 mt-0.5">
                                 Leave blank to use testing address: Card Booking System &lt;support@booking.kie-ra.online&gt;
                             </p>
                         </div>
@@ -216,7 +216,7 @@ export default function EmailSettingsPage() {
                                 className="input-field"
                                 placeholder="re_xxxxxxxxxxxxxxxxxxxxxx"
                             />
-                            <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">
+                            <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">
                                 Optional. If provided, this will override the system environment variable. Key is masked for security.
                             </p>
                         </div>
@@ -273,7 +273,7 @@ export default function EmailSettingsPage() {
                                         className="input-field"
                                         placeholder="Uxxxxxxxx or Gxxxxxxxx"
                                     />
-                                    <p className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">
+                                    <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">
                                         Tip: To find the Group ID, add the bot to your group. We will log the ID when it receives a message.
                                     </p>
                                 </div>

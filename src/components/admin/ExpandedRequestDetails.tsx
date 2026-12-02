@@ -19,7 +19,7 @@ export default function ExpandedRequestDetails({ req, reqLogs, addToast }: Expan
     const promotionalChannels = req.promotional_channels || [];
 
     return (
-        <div className="border-t border-gray-100 bg-gradient-to-b from-gray-50/80 to-white dark:from-gray-900 dark:to-gray-800">
+        <div className="border-t border-gray-100 bg-gray-50 dark:bg-gray-900">
             <div className="p-4 sm:p-6 space-y-6">
                 
                 {/* Section 1: Basic Information */}
@@ -54,33 +54,33 @@ export default function ExpandedRequestDetails({ req, reqLogs, addToast }: Expan
                         {eventDetails.length > 0 ? (
                             eventDetails.map((ed, idx) => (
                                 <div key={idx} className="bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg border border-gray-100 dark:border-gray-700">
-                                    <div className="font-bold text-brand-600 mb-1.5 pb-1.5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center text-xs">
+                                    <div className="font-semibold text-brand-600 mb-1.5 pb-1.5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center text-xs">
                                         <span>Event #{idx + 1}</span>
-                                        <span className="font-mono text-[10px] text-gray-400">ID: {ed.reqId || ed.eventId}</span>
+                                        <span className="font-mono text-xs text-gray-400">ID: {ed.reqId || ed.eventId}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-gray-400 uppercase text-[10px] font-bold">Account Code</span>
-                                        <span className="font-mono font-bold text-gray-700 dark:text-gray-200 text-xs">{ed.accountCode}</span>
+                                        <span className="text-gray-400 uppercase text-xs font-semibold">Account Code</span>
+                                        <span className="font-mono font-semibold text-gray-700 dark:text-gray-200 text-xs">{ed.accountCode}</span>
                                     </div>
                                 </div>
                             ))
                         ) : (
                             <div className="bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg border border-gray-100 dark:border-gray-700">
-                                <div className="font-bold text-brand-600 mb-1.5 pb-1.5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center text-xs">
+                                <div className="font-semibold text-brand-600 mb-1.5 pb-1.5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center text-xs">
                                     <span>Event</span>
-                                    <span className="font-mono text-[10px] text-gray-400">ID: {req.event_id || "N/A"}</span>
+                                    <span className="font-mono text-xs text-gray-400">ID: {req.event_id || "N/A"}</span>
                                 </div>
                                 <div className="flex justify-between items-center">
-                                    <span className="text-gray-400 uppercase text-[10px] font-bold">Account Code</span>
-                                    <span className="font-mono font-bold text-gray-700 dark:text-gray-200 text-xs">{req.account_code || "N/A"}</span>
+                                    <span className="text-gray-400 uppercase text-xs font-semibold">Account Code</span>
+                                    <span className="font-mono font-semibold text-gray-700 dark:text-gray-200 text-xs">{req.account_code || "N/A"}</span>
                                 </div>
                             </div>
                         )}
                     </div>
                     {req.credit_card_no && (
                         <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700 flex justify-between items-center px-1">
-                            <span className="text-xs text-gray-400 uppercase font-bold tracking-tight">Corporate Card Number</span>
-                            <span className="text-sm font-mono font-bold text-brand-600 tracking-wider font-semibold">{req.credit_card_no}</span>
+                            <span className="text-xs text-gray-400 font-semibold">Corporate Card Number</span>
+                            <span className="text-sm font-mono font-semibold text-brand-600 tracking-wider font-semibold">{req.credit_card_no}</span>
                         </div>
                     )}
                 </InfoCard>
@@ -107,9 +107,9 @@ export default function ExpandedRequestDetails({ req, reqLogs, addToast }: Expan
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             {promotionalChannels.map((chan, idx) => (
                                 <div key={idx} className="bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg border border-gray-100 dark:border-gray-700 text-xs">
-                                    <div className="font-bold text-brand-600 mb-1.5 pb-1.5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
+                                    <div className="font-semibold text-brand-600 mb-1.5 pb-1.5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
                                         <span className="break-words">{chan.channel}</span>
-                                        <span className="text-[10px] text-gray-400 font-normal">#{idx + 1}</span>
+                                        <span className="text-xs text-gray-400 font-normal">#{idx + 1}</span>
                                     </div>
                                     <div className="space-y-1">
                                         <div className="flex justify-between">
@@ -131,9 +131,9 @@ export default function ExpandedRequestDetails({ req, reqLogs, addToast }: Expan
                 {req.approval_file_url && (
                     <InfoCard title="Documentation">
                         <div className="flex items-center gap-4 flex-wrap">
-                            <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0">
-                                <span className="text-purple-600 dark:text-purple-400 text-lg font-bold">📄</span>
-                            </div>
+                            <svg aria-hidden="true" className="size-[18px] shrink-0 text-gray-600 dark:text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 15h8" />
+                            </svg>
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm font-medium text-gray-700 dark:text-gray-200 truncate">
                                     {req.approval_file_url.startsWith("data-ref:") ? req.approval_file_url.replace("data-ref:", "") : "Signed Approval Document"}
@@ -145,7 +145,7 @@ export default function ExpandedRequestDetails({ req, reqLogs, addToast }: Expan
                                     href={req.approval_file_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="px-4 py-2 rounded-lg text-xs font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 hover:bg-brand-100 transition-colors"
+                                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 hover:bg-brand-100 transition-colors"
                                 >
                                     View Document
                                 </a>
@@ -163,20 +163,20 @@ export default function ExpandedRequestDetails({ req, reqLogs, addToast }: Expan
                             <div className="absolute left-2.5 top-2 bottom-2 w-px bg-gray-200 dark:bg-gray-700" />
                             {reqLogs.map((log: AuditLog) => (
                                 <div key={log.id} className="relative">
-                                    <div className={`absolute -left-[21px] top-1 w-6 h-6 rounded-full flex items-center justify-center text-[10px] shadow-sm z-10 ${getActionColor(log.action)}`}>
+                                    <div className={`absolute -left-[21px] top-1 w-6 h-6 rounded-full flex items-center justify-center text-xs shadow-sm z-10 ${getActionColor(log.action)}`}>
                                         {getActionIcon(log.action)}
                                     </div>
                                     <div className="bg-gray-50 dark:bg-gray-900/30 rounded-xl p-4 border border-gray-100 dark:border-gray-700 hover:border-brand-200 transition-colors">
                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${getActionColor(log.action)}`}>
+                                            <span className={`px-2 py-0.5 rounded text-xs font-semibold ${getActionColor(log.action)}`}>
                                                 {log.action}
                                             </span>
-                                            <span className="text-[10px] font-mono text-gray-400 bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded border border-gray-100 dark:border-gray-700">
+                                            <span className="text-xs font-mono text-gray-400 bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded border border-gray-100 dark:border-gray-700">
                                                 {new Date(log.created_at).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
                                             </span>
                                         </div>
                                         <p className="text-xs text-gray-600 dark:text-gray-300">
-                                            <span className="font-bold text-gray-900 dark:text-gray-100">{log.user_name || "System"}</span>
+                                            <span className="font-semibold text-gray-900 dark:text-gray-100">{log.user_name || "System"}</span>
                                             <span className="mx-2 opacity-50">•</span>
                                             {describeAuditChange(log.action, log.changes)}
                                         </p>

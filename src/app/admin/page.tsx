@@ -190,8 +190,8 @@ export default function AdminPage() {
             {/* Header Area */}
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-gray-800 mb-1">
-                        Admin <span className="gradient-text">Panel</span>
+                    <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-1">
+                        Admin Panel
                     </h1>
                     <p className="text-xs sm:text-sm text-gray-500">
                         Manage all requests and review submissions
@@ -226,7 +226,7 @@ export default function AdminPage() {
                             link.click();
                             document.body.removeChild(link);
                         }}
-                        className="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-100 transition-all flex items-center gap-1.5"
+                        className="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -254,9 +254,9 @@ export default function AdminPage() {
 
             {/* Hidden Panel: Email Settings */}
             {showEmailSettings && (
-                <GlassCard className="!p-4 sm:!p-5 border-l-4 border-l-brand-500 animate-slide-down">
-                    <h3 className="font-bold text-gray-800 mb-2 sm:mb-3 text-sm">Manager Email Configuration</h3>
-                    <p className="text-xs text-gray-500 mb-3 sm:mb-4 break-words">Set the email address that will receive approval requests when users click "Send Email".</p>
+                <GlassCard className="!p-4 sm:!p-5 border-l-4 border-l-brand-500">
+                    <h3 className="font-semibold text-gray-800 mb-2 sm:mb-3 text-sm">Manager Email Configuration</h3>
+                    <p className="text-xs text-gray-500 mb-3 sm:mb-4 break-words">Set the email address that will receive approval requests when users click &quot;Send Email&quot;.</p>
                     <div className="flex flex-col sm:flex-row gap-3 sm:items-end sm:max-w-md">
                         <div className="flex-1">
                             <label className="block text-xs font-semibold text-gray-700 mb-1">Target Email</label>
@@ -314,10 +314,10 @@ export default function AdminPage() {
                                 <button
                                     key={status}
                                     onClick={() => setFilterStatus(filterStatus === status ? "" : status)}
-                                    className={`glass-card !p-3 text-center transition-all hover:scale-[1.02] ${filterStatus === status ? "ring-2 ring-brand-400" : ""}`}
+                                    className={`glass-card !p-3 text-center transition-colors hover:scale-[1.02] ${filterStatus === status ? "ring-2 ring-brand-400" : ""}`}
                                 >
-                                    <p className="text-lg sm:text-xl font-bold text-gray-800">{count}</p>
-                                    <p className={`text-[10px] font-semibold mt-1 px-2 py-0.5 rounded-full inline-block ${getStatusColor(status)}`}>
+                                    <p className="text-lg sm:text-xl font-semibold text-gray-800">{count}</p>
+                                    <p className={`text-xs font-semibold mt-1 px-2 py-0.5 rounded-full inline-block ${getStatusColor(status)}`}>
                                         {label}
                                     </p>
                                 </button>

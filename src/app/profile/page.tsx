@@ -45,20 +45,20 @@ function ProfileContent() {
     return (
         <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
-                    My <span className="gradient-text">Profile</span>
+                <h1 className="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
+                    My Profile
                 </h1>
-                <p className="text-gray-500 dark:text-gray-400">Manage your account settings and connected services.</p>
+                <p className="text-gray-500 dark:text-gray-300">Manage your account settings and connected services.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <GlassCard className="md:col-span-1 flex flex-col items-center text-center p-8">
-                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold mb-4 shadow-xl">
+                    <div className="w-24 h-24 rounded-full bg-brand-700 flex items-center justify-center text-white text-3xl font-semibold mb-4 shadow-xl">
                         {user?.name?.[0].toUpperCase()}
                     </div>
-                    <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{user?.name}</h2>
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">{user?.name}</h2>
                     <p className="text-sm text-gray-500">{user?.department}</p>
-                    <div className="mt-4 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider">
+                    <div className="mt-4 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">
                         {user?.role}
                     </div>
                 </GlassCard>
@@ -68,11 +68,11 @@ function ProfileContent() {
                         <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Account Details</h3>
                         <div className="space-y-4">
                             <div>
-                                <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Email Address</label>
+                                <label className="text-xs font-semibold text-gray-400">Email Address</label>
                                 <p className="text-gray-700 dark:text-gray-300 font-medium">{user?.email}</p>
                             </div>
                             <div>
-                                <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Department</label>
+                                <label className="text-xs font-semibold text-gray-400">Department</label>
                                 <p className="text-gray-700 dark:text-gray-300 font-medium">{user?.department}</p>
                             </div>
                         </div>
@@ -95,13 +95,13 @@ function ProfileContent() {
                                     </svg>
                                 </div>
                                 <div>
-                                    <h4 className="text-sm font-bold text-gray-800 dark:text-gray-100">Facebook Marketing</h4>
+                                    <h4 className="text-sm font-semibold text-gray-800 dark:text-gray-100">Facebook Marketing</h4>
                                     <p className="text-xs text-gray-500">Sync campaigns and manage ad budgets.</p>
                                 </div>
                             </div>
                             <button 
                                 onClick={handleConnectFacebook}
-                                className="px-4 py-2 bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs font-bold rounded-lg transition-all shadow-md shadow-[#1877F2]/20"
+                                className="px-4 py-2 bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs font-semibold rounded-lg transition-colors shadow-md shadow-[#1877F2]/20"
                             >
                                 Connect
                             </button>

@@ -49,27 +49,27 @@ export default function AdminRequestRow({
                 {/* Info Block */}
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-brand-600">
+                        <span className="font-mono text-xs font-semibold text-brand-600">
                             {req.req_id || req.event_id}
                         </span>
                         {req.event_id && (
-                            <span className="text-[10px] font-bold text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
+                            <span className="text-xs font-semibold text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
                                 Event: {req.event_id}
                                 {req.event_details && req.event_details.length > 1 && (
                                     <span className="ml-0.5 text-gray-400 font-normal">(+{req.event_details.length - 1})</span>
                                 )}
                             </span>
                         )}
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${getStatusColor(req.status)}`}>
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${getStatusColor(req.status)}`}>
                             {(STATUS_LABELS as Record<string, string>)[req.status] || req.status}
                         </span>
                         {isPeriodEnded && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200 uppercase tracking-tight">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 border border-red-200">
                                 Period Ended
                             </span>
                         )}
                         {req.approval_file_url && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 text-purple-700 border border-purple-200">
+                            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 border border-purple-200">
                                 Signed
                             </span>
                         )}
@@ -85,11 +85,11 @@ export default function AdminRequestRow({
                             if (actual === 0) return null;
                             return (
                                 <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
-                                    <span className={`text-[10px] font-bold ${isOverBudget ? "text-red-500" : "text-emerald-500"}`}>
+                                    <span className={`text-xs font-semibold ${isOverBudget ? "text-red-500" : "text-emerald-500"}`}>
                                         Actual: {actual.toLocaleString()}
                                     </span>
                                     {isOverBudget && (
-                                        <span className="px-1 py-0.5 rounded bg-red-100 text-red-700 text-[8px] font-black uppercase tracking-tighter">
+                                        <span className="px-1 py-0.5 rounded bg-red-100 text-red-700 text-xs font-semibold">
                                             Over Budget
                                         </span>
                                     )}
@@ -138,7 +138,7 @@ export default function AdminRequestRow({
                                     View
                                 </a>
                             ) : (
-                                <span className="px-2 py-1 rounded text-[10px] font-semibold bg-red-50 text-red-500 border border-red-200 flex items-center" title="Upload failed">
+                                <span className="px-2 py-1 rounded text-xs font-semibold bg-red-50 text-red-500 border border-red-200 flex items-center" title="Upload failed">
                                     Storage Missing
                                 </span>
                             )}
@@ -166,7 +166,7 @@ export default function AdminRequestRow({
                     {role !== "manager" && (
                         <button
                             onClick={() => handleDeleteRequest(req.id, req.req_id || req.event_id || "N/A")}
-                            className="p-2 rounded-lg text-red-500 hover:bg-red-50 border border-transparent hover:border-red-100 transition-all"
+                            className="p-2 rounded-lg text-red-500 hover:bg-red-50 border border-transparent hover:border-red-100 transition-colors"
                             title="Delete Request"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

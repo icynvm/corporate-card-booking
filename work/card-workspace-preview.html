@@ -1,0 +1,235 @@
+<style>
+  #card-workspace-preview { --primary-ink:light-dark(#182536,#e6ecf4); --subtle:light-dark(#566477,#a9b7c9); --paper:light-dark(#ffffff,#18212c); --base:light-dark(#f3f5f8,#101822); --line:light-dark(#dce3ec,#344454); --tint:light-dark(#edf3fb,#22364d); --blue:light-dark(#214f83,#b0cfff); --action:#244f82; --success:light-dark(#20634d,#a0dac1); --success-bg:light-dark(#e9f4ee,#213c32); --pending:light-dark(#875311,#f2c783); --pending-bg:light-dark(#fcf1de,#483820); --space:14px; font:400 14px/1.55 "Leelawadee UI",Tahoma,system-ui,sans-serif; }
+  #card-workspace-preview .cw-stage { min-height:570px; color:var(--primary-ink); background:var(--base); }
+  #card-workspace-preview [hidden] { display:none !important; }
+  #card-workspace-preview * { box-sizing:border-box; }
+  #card-workspace-preview h1,#card-workspace-preview h2,#card-workspace-preview h3,#card-workspace-preview p { margin:0; }
+  #card-workspace-preview h1 { font-size:28px; line-height:1.3; letter-spacing:-.025em; }
+  #card-workspace-preview h2 { font-size:17px; }
+  #card-workspace-preview h3 { font-size:14px; }
+  #card-workspace-preview small { font-size:12px; }
+  #card-workspace-preview button,#card-workspace-preview select { font:inherit; }
+  #card-workspace-preview button { color:inherit; }
+  #card-workspace-preview :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  #card-workspace-preview svg.lucide { width:16px; height:16px; stroke-width:1.6; flex:none; }
+  #card-workspace-preview .cw-muted { color:var(--subtle); }
+  #card-workspace-preview .cw-code { font:400 12px/1.5 ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  #card-workspace-preview .cw-amount { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #card-workspace-preview .cw-brand { display:flex; align-items:center; gap:9px; white-space:nowrap; font-weight:600; }
+  #card-workspace-preview .cw-brand-mark { background:var(--action); color:#fff; display:grid; place-items:center; width:30px; height:30px; border-radius:7px; }
+  #card-workspace-preview .cw-brand small { color:var(--subtle); display:block; font-weight:400; }
+  #card-workspace-preview .cw-bar { background:var(--paper); border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; }
+  #card-workspace-preview .cw-nav { display:flex; align-items:center; flex-wrap:wrap; gap:4px; color:var(--subtle); }
+  #card-workspace-preview .cw-nav span { display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:6px; }
+  #card-workspace-preview .cw-nav strong { font-weight:500; }
+  #card-workspace-preview .cw-nav .cw-active { color:var(--blue); background:var(--tint); }
+  #card-workspace-preview .cw-main { padding:24px; min-width:0; }
+  #card-workspace-preview .cw-shell { display:grid; grid-template-columns:166px minmax(0,1fr); }
+  #card-workspace-preview .cw-sidebar { background:var(--paper); border-right:1px solid var(--line); padding:17px 12px; }
+  #card-workspace-preview .cw-sidebar .cw-nav { display:grid; margin-top:23px; }
+  #card-workspace-preview .cw-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
+  #card-workspace-preview .cw-heading p { margin-top:3px; color:var(--subtle); }
+  #card-workspace-preview .cw-action { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid transparent; border-radius:7px; padding:8px 12px; background:var(--action); color:#fff; white-space:nowrap; }
+  #card-workspace-preview .cw-action:hover { filter:brightness(1.12); }
+  #card-workspace-preview .cw-toolbar,#card-workspace-preview .cw-table-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px var(--space); }
+  #card-workspace-preview .cw-select { color:var(--primary-ink); background:var(--paper); border:1px solid var(--line); padding:6px 10px; border-radius:6px; }
+  #card-workspace-preview .cw-sheet { background:var(--paper); border:1px solid var(--line); border-radius:10px; min-width:0; }
+  #card-workspace-preview .cw-table,.cw-data { width:100%; border-collapse:collapse; text-align:left; }
+  #card-workspace-preview .cw-table th { background:var(--base); color:var(--subtle); font-weight:500; font-size:12px; }
+  #card-workspace-preview .cw-table th,#card-workspace-preview .cw-table td { padding:calc(var(--space)*.75) var(--space); border-top:1px solid var(--line); vertical-align:middle; }
+  #card-workspace-preview .cw-table-foot { border-top:1px solid var(--line); color:var(--subtle); }
+  #card-workspace-preview .cw-link { padding:0; border:0; background:none; color:var(--blue); text-align:left; }
+  #card-workspace-preview .cw-link:hover { text-decoration:underline; }
+  #card-workspace-preview .cw-end { text-align:right; }
+  #card-workspace-preview .cw-status { display:inline-flex; align-items:center; gap:5px; border-radius:5px; padding:2px 7px; background:var(--base); color:var(--subtle); font-size:12px; white-space:nowrap; }
+  #card-workspace-preview .cw-status::before { content:""; width:5px; height:5px; background:currentColor; border-radius:100%; }
+  #card-workspace-preview .cw-status[data-state="อนุมัติแล้ว"] { color:var(--success); background:var(--success-bg); }
+  #card-workspace-preview .cw-status[data-state="รออนุมัติ"] { color:var(--pending); background:var(--pending-bg); }
+  #card-workspace-preview .cw-kpis { display:grid; grid-template-columns:1.3fr 1fr 1fr; margin-bottom:20px; }
+  #card-workspace-preview .cw-kpis > div { padding:10px var(--space); border-right:1px solid var(--line); }
+  #card-workspace-preview .cw-kpis > div:last-child { border:0; }
+  #card-workspace-preview .cw-kpis strong { display:block; font-size:22px; font-weight:600; }
+  #card-workspace-preview .cw-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  #card-workspace-preview .cw-column { border-top:2px solid var(--line); padding-top:10px; }
+  #card-workspace-preview .cw-column[data-column="รออนุมัติ"] { border-color:var(--pending); }
+  #card-workspace-preview .cw-column[data-column="อนุมัติแล้ว"] { border-color:var(--success); }
+  #card-workspace-preview .cw-ticket { display:grid; gap:6px; text-align:left; padding:12px; margin-top:8px; width:100%; }
+  #card-workspace-preview .cw-ticket:hover { border-color:var(--blue); }
+  #card-workspace-preview .cw-ticket-meta { display:flex; flex-wrap:wrap; gap:5px 9px; align-items:center; justify-content:space-between; }
+  #card-workspace-preview .cw-ledger { display:grid; grid-template-columns:minmax(150px,1fr) minmax(0,2.7fr); gap:16px; align-items:start; }
+  #card-workspace-preview .cw-account { width:100%; border:0; border-radius:6px; background:transparent; padding:10px; text-align:left; }
+  #card-workspace-preview .cw-account[aria-pressed="true"] { background:var(--tint); color:var(--blue); }
+  #card-workspace-preview .cw-account + .cw-account { margin-top:4px; }
+  #card-workspace-preview .cw-ledger-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:12px var(--space); border-top:1px solid var(--line); }
+  #card-workspace-preview .cw-meta { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; }
+  #card-workspace-preview dialog { color:var(--primary-ink); background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:20px; width:min(440px,calc(100% - 28px)); }
+  #card-workspace-preview dialog::backdrop { background:#18253668; }
+  #card-workspace-preview dialog form[method=dialog] { text-align:right; margin-top:16px; }
+  #card-workspace-preview .cw-facts { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 14px; margin:16px 0; }
+  #card-workspace-preview .cw-facts dt { color:var(--subtle); }
+  #card-workspace-preview .cw-facts dd { margin:0; }
+  @media (max-width:740px) {
+    #card-workspace-preview .cw-shell { grid-template-columns:1fr; }
+    #card-workspace-preview .cw-sidebar { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 16px; border:0; border-bottom:1px solid var(--line); }
+    #card-workspace-preview .cw-sidebar .cw-nav { display:flex; margin:0; }
+    #card-workspace-preview .cw-main { padding:16px; }
+    #card-workspace-preview .cw-cycle { display:none; }
+  }
+  @media (max-width:490px) {
+    #card-workspace-preview .cw-stage { min-height:790px; }
+    #card-workspace-preview .cw-bar { padding:12px; }
+    #card-workspace-preview .cw-main { padding:12px; }
+    #card-workspace-preview .cw-heading { margin-bottom:14px; }
+    #card-workspace-preview h1 { font-size:24px; }
+    #card-workspace-preview .cw-kpis strong { font-size:16px; }
+    #card-workspace-preview .cw-kpis > div { padding:7px; }
+    #card-workspace-preview .cw-columns,#card-workspace-preview .cw-ledger { grid-template-columns:1fr; gap:10px; }
+    #card-workspace-preview .cw-account { width:auto; }
+    #card-workspace-preview .cw-account + .cw-account { margin:0 0 0 4px; }
+    #card-workspace-preview .cw-table th,#card-workspace-preview .cw-table td { padding-left:7px; padding-right:7px; }
+    #card-workspace-preview .cw-status { white-space:normal; }
+  }
+</style>
+
+<div id="card-workspace-preview" aria-label="ต้นแบบหน้าติดตามการใช้บัตรบริษัท">
+  <div class="viz-carousel" aria-label="รูปแบบ Dashboard" data-previous-label="แบบก่อนหน้า" data-next-label="แบบถัดไป">
+    <section class="cw-stage cw-shell" data-variant="ทะเบียนคำขอ" aria-label="ทะเบียนคำขอ">
+      <aside class="cw-sidebar">
+        <div class="cw-brand"><span class="cw-brand-mark"><i data-lucide="credit-card" aria-hidden="true"></i></span><div>IMPACT<small>Corporate Card</small></div></div>
+        <nav class="cw-nav" aria-label="เมนูหลัก">
+          <span class="cw-active" aria-current="page"><i data-lucide="list" aria-hidden="true"></i><strong>คำขอใช้บัตร</strong></span>
+          <span><i data-lucide="calendar-days" aria-hidden="true"></i>รอบชำระ</span>
+          <span><i data-lucide="database" aria-hidden="true"></i>ข้อมูลหลัก</span>
+        </nav>
+      </aside>
+      <div class="cw-main">
+        <header class="cw-heading">
+          <div><h1>คำขอใช้บัตร</h1><p>ติดตามวงเงิน การอนุมัติ และใบเสร็จ</p></div>
+          <button type="button" class="cw-action cursor-interaction" data-new><i data-lucide="plus" aria-hidden="true"></i>สร้างคำขอ</button>
+        </header>
+        <div class="cw-kpis cw-sheet">
+          <div><small class="cw-muted">วงเงินอนุมัติ</small><strong class="cw-amount">฿45,800</strong></div>
+          <div><small class="cw-muted">รออนุมัติ</small><strong>1 คำขอ</strong></div>
+          <div><small class="cw-muted">รอใบเสร็จ</small><strong>1 รายการ</strong></div>
+        </div>
+        <div class="cw-sheet">
+          <div class="cw-toolbar"><h2>รายการคำขอ</h2><label><span class="cw-muted">สถานะ </span><select class="cw-select" data-filter><option value="">ทั้งหมด</option><option>รออนุมัติ</option><option>อนุมัติแล้ว</option><option>เสร็จสิ้น</option></select></label></div>
+          <table class="cw-table">
+            <thead><tr><th scope="col">คำขอ / งาน</th><th scope="col" class="cw-cycle">รอบใช้บัตร</th><th scope="col" class="cw-end">วงเงิน</th><th scope="col">สถานะ</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+          <div class="cw-table-foot"><small data-result aria-live="polite"></small><small>ข้อมูลตัวอย่าง</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cw-stage" data-variant="คิวอนุมัติ" aria-label="คิวอนุมัติ" hidden>
+      <header class="cw-bar">
+        <div class="cw-brand"><span class="cw-brand-mark"><i data-lucide="credit-card" aria-hidden="true"></i></span>IMPACT Corporate Card</div>
+        <nav class="cw-nav" aria-label="เมนูหลัก"><span class="cw-active" aria-current="page">คำขอใช้บัตร</span><span>รอบชำระ</span><span>ข้อมูลหลัก</span></nav>
+      </header>
+      <div class="cw-main">
+        <header class="cw-heading"><div><h1>คิวคำขอใช้บัตร</h1><p>ดูว่างานอยู่ขั้นตอนไหนและรายการใดยังต้องติดตาม</p></div><button type="button" class="cw-action cursor-interaction" data-new><i data-lucide="plus" aria-hidden="true"></i>สร้างคำขอ</button></header>
+        <div class="cw-columns">
+          <section class="cw-column" data-column="รออนุมัติ"><h2>รออนุมัติ</h2></section>
+          <section class="cw-column" data-column="อนุมัติแล้ว"><h2>อนุมัติแล้ว</h2></section>
+          <section class="cw-column" data-column="เสร็จสิ้น"><h2>เสร็จสิ้น</h2></section>
+        </div>
+        <p class="cw-muted" style="margin-top:20px"><small>ข้อมูลตัวอย่าง</small></p>
+      </div>
+    </section>
+
+    <section class="cw-stage" data-variant="ประวัติตาม Account" aria-label="ประวัติตาม Account" hidden>
+      <header class="cw-bar">
+        <div class="cw-brand"><span class="cw-brand-mark"><i data-lucide="credit-card" aria-hidden="true"></i></span>IMPACT Corporate Card</div>
+        <nav class="cw-nav" aria-label="เมนูหลัก"><span>คำขอใช้บัตร</span><span class="cw-active" aria-current="page">ประวัติใช้บัตร</span><span>ข้อมูลหลัก</span></nav>
+      </header>
+      <div class="cw-main">
+        <header class="cw-heading"><div><h1>ประวัติใช้บัตร</h1><p>ดู Event และ Topic ของแต่ละรอบตาม Account Code</p></div><small class="cw-muted">ข้อมูลตัวอย่าง</small></header>
+        <div class="cw-ledger">
+          <section class="cw-sheet" style="padding:10px" aria-label="Account Code">
+            <h2 style="margin:4px 10px 6px">Account Code</h2>
+            <button type="button" class="cw-account cursor-interaction" data-account="AC-410" aria-pressed="true"><span class="cw-code">AC-410</span><br><small>โฆษณาออนไลน์</small></button>
+            <button type="button" class="cw-account cursor-interaction" data-account="AC-520" aria-pressed="false"><span class="cw-code">AC-520</span><br><small>อุปกรณ์จัดงาน</small></button>
+          </section>
+          <section class="cw-sheet" aria-label="รายการตาม Account Code">
+            <div class="cw-toolbar"><h2 data-ledger-title aria-live="polite"></h2><small class="cw-muted">พ.ย.–ธ.ค. 2569</small></div>
+            <div data-ledger></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog aria-labelledby="cw-dialog-title" data-dialog>
+    <h2 id="cw-dialog-title"></h2>
+    <div data-dialog-content></div>
+    <form method="dialog"><button class="cw-action cursor-interaction">ปิด</button></form>
+  </dialog>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('card-workspace-preview');
+  const records = [
+    { id:'REQ-0264', event:'Motor Expo', topic:'โปรโมตวันเปิดงาน', account:'AC-410', cycle:'ธ.ค. 2569', card:'1048', amount:'18,600', status:'รออนุมัติ', receipt:'รออนุมัติคำขอ' },
+    { id:'REQ-0258', event:'Motor Expo', topic:'เปิดลงทะเบียน', account:'AC-410', cycle:'พ.ย. 2569', card:'1048', amount:'27,500', status:'อนุมัติแล้ว', receipt:'รอแนบใบเสร็จ' },
+    { id:'REQ-0249', event:'Thailand Woodworking', topic:'ประชาสัมพันธ์ผู้เข้าชม', account:'AC-410', cycle:'พ.ย. 2569', card:'1048', amount:'12,800', status:'เสร็จสิ้น', receipt:'ตรวจใบเสร็จแล้ว' },
+    { id:'REQ-0245', event:'Thailand Woodworking', topic:'อุปกรณ์จุดลงทะเบียน', account:'AC-520', cycle:'พ.ย. 2569', card:'3016', amount:'5,500', status:'เสร็จสิ้น', receipt:'ตรวจใบเสร็จแล้ว' },
+  ];
+  const filter = root.querySelector('[data-filter]');
+  const dialog = root.querySelector('[data-dialog]');
+  const money = record => '฿' + record.amount;
+  const status = record => '<span class="cw-status" data-state="' + record.status + '">' + record.status + '</span>';
+  const request = record => '<button type="button" class="cw-link cw-code cursor-interaction" data-id="' + record.id + '">' + record.id + '</button>';
+  function drawTable() {
+    const shown = records.filter(record => !filter.value || record.status === filter.value);
+    root.querySelector('[data-rows]').innerHTML = shown.map(record => `<tr>
+      <td><strong>${record.event}</strong><br>${request(record)} <small class="cw-muted">· ${record.topic}</small></td>
+      <td class="cw-cycle"><span>${record.cycle}</span><br><small class="cw-muted cw-code">•••• ${record.card}</small></td>
+      <td class="cw-end cw-amount">${money(record)}</td><td>${status(record)}</td>
+    </tr>`).join('');
+    root.querySelector('[data-result]').textContent = shown.length + ' คำขอ';
+  }
+  function drawLedger(code) {
+    root.querySelectorAll('[data-account]').forEach(button => button.setAttribute('aria-pressed', button.dataset.account === code));
+    root.querySelector('[data-ledger-title]').textContent = code + (code === 'AC-410' ? ' · โฆษณาออนไลน์' : ' · อุปกรณ์จัดงาน');
+    root.querySelector('[data-ledger]').innerHTML = records.filter(record => record.account === code).map(record => `<div class="cw-ledger-row">
+      <div><strong>${record.event}</strong><p>${record.topic}</p><div class="cw-meta cw-muted">${request(record)}<small>${record.cycle}</small><small class="cw-code">•••• ${record.card}</small></div></div>
+      <div class="cw-end"><strong class="cw-amount">${money(record)}</strong><br>${status(record)}</div>
+    </div>`).join('');
+  }
+  filter.addEventListener('change', drawTable);
+  drawTable();
+  drawLedger('AC-410');
+  root.querySelectorAll('[data-column]').forEach(column => {
+    column.insertAdjacentHTML('beforeend', records.filter(record => record.status === column.dataset.column).map(record => `<button type="button" class="cw-sheet cw-ticket cursor-interaction" data-id="${record.id}">
+      <span class="cw-ticket-meta"><span class="cw-code cw-muted">${record.id}</span><strong class="cw-amount">${money(record)}</strong></span>
+      <strong>${record.event}</strong><span class="cw-muted">${record.topic}</span><small class="cw-muted">${record.receipt}</small>
+    </button>`).join(''));
+  });
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.account) drawLedger(button.dataset.account);
+    const record = records.find(item => item.id === button.dataset.id);
+    const isNew = button.hasAttribute('data-new');
+    if (!record && !isNew) return;
+    root.querySelector('#cw-dialog-title').textContent = record ? record.id : 'สร้างคำขอใช้บัตร';
+    root.querySelector('[data-dialog-content]').innerHTML = record ? `<dl class="cw-facts">
+      <dt>Event</dt><dd>${record.event}</dd><dt>Topic</dt><dd>${record.topic}</dd><dt>Account Code</dt><dd class="cw-code">${record.account}</dd>
+      <dt>รอบใช้บัตร</dt><dd>${record.cycle} · •••• ${record.card}</dd><dt>วงเงิน</dt><dd>${money(record)}</dd><dt>สถานะ</dt><dd>${status(record)}</dd><dt>ใบเสร็จ</dt><dd>${record.receipt}</dd>
+    </dl>` : '<dl class="cw-facts"><dt>บัตรและรอบใช้บัตร</dt><dd>เลือกบัตรและช่วงวันที่</dd><dt>Event และ Account Code</dt><dd>เลือกงานและรหัสบัญชี</dd><dt>Topic</dt><dd>ระบุหัวข้องาน</dd><dt>วงเงิน</dt><dd>ระบุยอดที่ขออนุมัติ</dd></dl><p class="cw-muted">ตัวอย่างช่องในใบคำขอ</p>';
+    dialog.showModal();
+  });
+  if (globalThis.Tweak) {
+    const style = { rowDensity:14, accent:'#244f82' };
+    const controls = new Tweak({ container:root, onChange() {
+      root.style.setProperty('--space', style.rowDensity + 'px');
+      root.style.setProperty('--action', style.accent);
+    } });
+    controls.addSlider(style, 'rowDensity', {label:'ระยะห่างในตาราง', min:10, max:20, unit:'px'});
+    controls.addColorPicker(style, 'accent', {label:'สีปุ่มหลัก', reference:'--action'});
+  }
+})();
+</script>

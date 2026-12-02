@@ -1,60 +1,70 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Sidebar } from "./Sidebar";
 import { IdleTimer } from "@/components/auth/IdleTimer";
+import logo from "../../../public/images/impact-logo.png";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-    const isAuthRoute = pathname === "/login" || pathname === "/register";
+    const isPublicPage = ["/login", "/register", "/privacy-policy", "/approval-result"].includes(pathname);
+    const isDashboard = pathname === "/dashboard";
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const menuButton = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         setSidebarOpen(false);
     }, [pathname]);
 
-    if (isAuthRoute) {
-        return <main className="min-h-screen w-full">{children}</main>;
+    if (isPublicPage) {
+        return <main className="min-h-screen">{children}</main>;
     }
 
+    const closeSidebar = () => {
+        if (sidebarOpen) menuButton.current?.focus();
+        setSidebarOpen(false);
+    };
+
     return (
-        <div className="flex min-h-screen w-full">
+        <div className={`min-h-screen ${isDashboard ? "" : "lg:pl-64"}`}>
             <IdleTimer />
-            <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+            <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} drawerOnly={isDashboard} />
 
-            <main className="flex-1 lg:ml-64 flex flex-col min-h-screen w-full overflow-hidden">
-                {/* Mobile Header - hamburger on LEFT */}
-                <div className="lg:hidden p-4 border-b border-white/20 bg-white dark:bg-gray-800/40 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between shadow-sm">
-                    <button
-                        onClick={() => setSidebarOpen(true)}
-                        className="p-2 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800/60 rounded-lg transition-colors"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="3" y1="12" x2="21" y2="12"></line>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <line x1="3" y1="18" x2="21" y2="18"></line>
-                        </svg>
-                    </button>
-                    <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 flex items-center justify-center">
-                            <img 
-                                src="https://wxxaazwykroptrnuaotk.supabase.co/storage/v1/object/public/Image/logo-impactorganizer-square.png" 
-                                alt="Logo" 
-                                className="w-full h-full object-contain rounded-lg"
-                            />
-                        </div>
-                        <h1 className="font-bold text-gray-800 dark:text-gray-100 text-sm tracking-tight text-shadow-sm">Corporate Card</h1>
-                    </div>
-                </div>
+            <header className={`z-30 flex min-h-14 items-center gap-3 border-b bg-white px-4 dark:border-gray-700 dark:bg-gray-900 ${isDashboard ? "relative sm:px-6 lg:px-8" : "sticky top-0 lg:hidden"}`}>
+                <button
+                    ref={menuButton}
+                    type="button"
+                    onClick={() => setSidebarOpen(true)}
+                    aria-label={isDashboard ? "เปิดเมนู" : "Open navigation"}
+                    aria-controls="app-sidebar"
+                    aria-expanded={sidebarOpen}
+                    className="grid size-10 place-items-center rounded-lg text-gray-700 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+                >
+                    <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                {isDashboard ? (
+                    <>
+                        <Link href="/dashboard" className="flex items-center gap-3 text-sm font-semibold">
+                            <Image src={logo} alt="IMPACT" sizes="90px" className="h-auto w-20 object-contain dark:rounded-sm dark:bg-white dark:p-1" />
+                            <span className="border-l pl-3 dark:border-gray-700">Corporate Card</span>
+                        </Link>
+                        <nav lang="th" aria-label="เมนูหลัก" className="ml-auto hidden items-center gap-1 sm:flex">
+                            <Link href="/dashboard" aria-current="page" className="rounded-md bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-800 dark:bg-gray-800 dark:text-brand-200">คำขอใช้บัตร</Link>
+                            <Link href="/my-requests" className="rounded-md px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">คำขอของฉัน</Link>
+                            <Link href="/master-data" className="rounded-md px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">ข้อมูลหลัก</Link>
+                        </nav>
+                    </>
+                ) : <span className="text-sm font-semibold">Corporate Card Booking</span>}
+            </header>
 
-                <div className="p-4 md:p-8 flex-1 overflow-x-hidden overflow-y-auto scrollbar-thin">
-                    <div className="max-w-7xl mx-auto w-full animate-fade-in">
-                        {children}
-                    </div>
-                </div>
+            <main className="mx-auto min-w-0 max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+                {children}
             </main>
         </div>
     );
 }
-

@@ -277,17 +277,17 @@ export function CardRequestForm() {
     const { onChange: objectiveOnChange, ...objectiveProps } = register("objective");
 
     if (isSubmitted && submittedData) {
-        return <div className="max-w-3xl mx-auto"><PostSubmissionActions formData={submittedData} /></div>;
+        return <div className="mx-auto max-w-4xl"><PostSubmissionActions formData={submittedData} /></div>;
     }
 
     return (
-        <div className="max-w-3xl mx-auto">
+        <div className="mx-auto max-w-4xl">
             <div className="mb-8">
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                    New Card <span className="gradient-text">Request</span>
+                <h1 className="mb-2 text-3xl">
+                    Request a company card
                 </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Fill in the details below to request corporate card usage.
+                <p className="text-sm text-gray-500 dark:text-gray-300">
+                    Choose the card, event and dates for this request
                 </p>
             </div>
 
@@ -303,9 +303,8 @@ export function CardRequestForm() {
                     </div>
                 )}
                 <GlassCard>
-                    <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-5 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">1</span>
-                        Personal Information
+                    <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100">
+                        Your details
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
@@ -342,15 +341,14 @@ export function CardRequestForm() {
                 </GlassCard>
 
                 <GlassCard>
-                    <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-5 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-pastel-blue text-brand-700 flex items-center justify-center text-xs font-bold">2</span>
+                    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-gray-100">
                         Project & Master Data
                     </h2>
                     <div className="space-y-6">
                         <div>
                             <label className="label-text flex items-center justify-between">
                                 Project Name
-                                <button type="button" onClick={() => setIsAddingProject(!isAddingProject)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded">
+                                <button type="button" onClick={() => setIsAddingProject(!isAddingProject)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded">
                                     {isAddingProject ? "Cancel" : "+ New"}
                                 </button>
                             </label>
@@ -380,19 +378,19 @@ export function CardRequestForm() {
 
                         <div className="space-y-4">
                             <div className="flex items-center justify-between">
-                                <label className="label-text">Event & Account Details</label>
+                                <label className="label-text">Event and account</label>
                                 <div className="flex gap-2">
-                                    <button type="button" onClick={() => setIsAddingEvent(!isAddingEvent)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded">
+                                    <button type="button" onClick={() => setIsAddingEvent(!isAddingEvent)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded">
                                         {isAddingEvent ? "Close Event Add" : "+ Quick Event"}
                                     </button>
-                                    <button type="button" onClick={() => setIsAddingAccount(!isAddingAccount)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded">
+                                    <button type="button" onClick={() => setIsAddingAccount(!isAddingAccount)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded">
                                         {isAddingAccount ? "Close Account Add" : "+ Quick Account"}
                                     </button>
                                 </div>
                             </div>
 
                             {isAddingEvent && (
-                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100 animate-slide-down">
+                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100">
                                     <input 
                                         type="text" 
                                         autoFocus
@@ -402,12 +400,12 @@ export function CardRequestForm() {
                                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewEventId(e.target.value)}
                                         onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') { e.preventDefault(); handleQuickAddEvent(); } }}
                                     />
-                                    <button type="button" onClick={handleQuickAddEvent} className="btn-primary px-3 py-1.5 min-w-[60px] text-[10px]">Save Event</button>
+                                    <button type="button" onClick={handleQuickAddEvent} className="btn-primary px-3 py-1.5 min-w-[60px] text-xs">Save Event</button>
                                 </div>
                             )}
 
                             {isAddingAccount && (
-                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100 animate-slide-down">
+                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100">
                                     <input 
                                         type="text" 
                                         autoFocus
@@ -417,25 +415,25 @@ export function CardRequestForm() {
                                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewAccountCode(e.target.value)}
                                         onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') { e.preventDefault(); handleQuickAddAccount(); } }}
                                     />
-                                    <button type="button" onClick={handleQuickAddAccount} className="btn-primary px-3 py-1.5 min-w-[60px] text-[10px]">Save Account</button>
+                                    <button type="button" onClick={handleQuickAddAccount} className="btn-primary px-3 py-1.5 min-w-[60px] text-xs">Save Account</button>
                                 </div>
                             )}
 
                             <div className="space-y-3">
                                 {eventFields.map((field: any, index: number) => (
-                                    <div key={field.id} className="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800/50 relative group shadow-sm transition-all hover:shadow-md">
+                                    <div key={field.id} className="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800/50 relative group shadow-sm transition-colors hover:shadow-md">
                                         {eventFields.length > 1 && (
                                             <button 
                                                 type="button"
                                                 onClick={() => removeEvent(index)}
-                                                className="absolute top-2 right-2 p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg opacity-0 group-hover:opacity-100 transition-all"
+                                                className="absolute top-2 right-2 p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg opacity-0 group-hover:opacity-100 transition-colors"
                                             >
                                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                             </button>
                                         )}
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div>
-                                                <label className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1 block">Event ID #{index + 1}</label>
+                                                <label className="text-xs font-semibold text-gray-400 mb-1 block">Event ID #{index + 1}</label>
                                                 <select
                                                     {...register(`eventDetails.${index}.eventId`)}
                                                     className="select-field !py-2 !text-xs"
@@ -462,10 +460,10 @@ export function CardRequestForm() {
                                                          );
                                                      })}
                                                  </select>
-                                                {errors.eventDetails?.[index]?.eventId && <p className="text-red-400 text-[10px] mt-1">{errors.eventDetails[index]?.eventId?.message}</p>}
+                                                {errors.eventDetails?.[index]?.eventId && <p className="text-red-400 text-xs mt-1">{errors.eventDetails[index]?.eventId?.message}</p>}
                                             </div>
                                             <div>
-                                                <label className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1 block">Account Code #{index + 1}</label>
+                                                <label className="text-xs font-semibold text-gray-400 mb-1 block">Account Code #{index + 1}</label>
                                                 <select 
                                                     {...register(`eventDetails.${index}.accountCode`)} 
                                                     className="select-field !py-2 !text-xs"
@@ -475,7 +473,7 @@ export function CardRequestForm() {
                                                         <option key={acc.id} value={acc.code}>{acc.code} - {acc.description}</option>
                                                     ))}
                                                 </select>
-                                                {errors.eventDetails?.[index]?.accountCode && <p className="text-red-400 text-[10px] mt-1">{errors.eventDetails[index]?.accountCode?.message}</p>}
+                                                {errors.eventDetails?.[index]?.accountCode && <p className="text-red-400 text-xs mt-1">{errors.eventDetails[index]?.accountCode?.message}</p>}
                                             </div>
                                         </div>
                                     </div>
@@ -485,10 +483,10 @@ export function CardRequestForm() {
                                     <button 
                                         type="button"
                                         onClick={() => appendEvent({ eventId: "", accountCode: "" })}
-                                        className="w-full py-3 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl text-xs font-bold text-gray-400 hover:border-brand-500 hover:text-brand-500 hover:bg-brand-50/10 transition-all flex items-center justify-center gap-2"
+                                        className="w-full py-3 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-xl text-xs font-semibold text-gray-400 hover:border-brand-500 hover:text-brand-500 hover:bg-brand-50/10 transition-colors flex items-center justify-center gap-2"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                        Add Another Event / Account Pair ({eventFields.length}/20)
+                                        Add event and account ({eventFields.length}/20)
                                     </button>
                                 )}
                             </div>
@@ -496,8 +494,8 @@ export function CardRequestForm() {
 
                         <div>
                             <label className="label-text flex items-center justify-between">
-                                Select Credit Card
-                                <button type="button" onClick={() => setIsAddingCard(!isAddingCard)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded">
+                                Credit card
+                                <button type="button" onClick={() => setIsAddingCard(!isAddingCard)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded">
                                     {isAddingCard ? "Cancel" : "+ New"}
                                 </button>
                             </label>
@@ -534,8 +532,7 @@ export function CardRequestForm() {
                 </GlassCard>
 
                 <GlassCard>
-                    <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-5 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-pastel-mint text-emerald-700 flex items-center justify-center text-xs font-bold">3</span>
+                    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-gray-100">
                         Request Details
                     </h2>
                     <div className="space-y-5">
@@ -601,8 +598,7 @@ export function CardRequestForm() {
                 </GlassCard>
 
                 <GlassCard>
-                    <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-5 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-pastel-purple text-purple-700 flex items-center justify-center text-xs font-bold">4</span>
+                    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-gray-100">
                         Promotional Channels
                     </h2>
                     <p className="text-xs text-gray-400 mb-4">
@@ -617,8 +613,8 @@ export function CardRequestForm() {
                                     key={channel}
                                     type="button"
                                     onClick={() => handleChannelToggle(channel)}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border
-                                    ${isChecked
+                                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 border
+ ${isChecked
                                             ? "bg-brand-50 border-brand-200 text-brand-700 shadow-sm"
                                             : "bg-white dark:bg-gray-800/30 border-gray-100 dark:border-gray-800/50 text-gray-500 hover:border-brand-100"}`}
                                 >
@@ -640,7 +636,7 @@ export function CardRequestForm() {
                                 key={channel}
                                 type="button"
                                 onClick={() => handleChannelToggle(channel)}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border bg-brand-50 border-brand-200 text-brand-700 shadow-sm"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 border bg-brand-50 border-brand-200 text-brand-700 shadow-sm"
                             >
                                 <div className="w-4 h-4 rounded border flex items-center justify-center transition-colors bg-brand-500 border-brand-500">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -652,7 +648,7 @@ export function CardRequestForm() {
                         ))}
 
                         {showCustomInput ? (
-                            <div className="flex items-center gap-2 animate-fade-in">
+                            <div className="flex items-center gap-2">
                                 <input
                                     type="text"
                                     className="input-field !py-1.5 !px-3 !text-sm w-32"
@@ -686,7 +682,7 @@ export function CardRequestForm() {
                             <button
                                 type="button"
                                 onClick={() => setShowCustomInput(true)}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border border-dashed border-gray-300 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:border-brand-500 hover:text-brand-500"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 border border-dashed border-gray-300 dark:border-gray-700 text-gray-400 dark:text-gray-300 hover:border-brand-500 hover:text-brand-500"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                                 Add Other
@@ -699,7 +695,7 @@ export function CardRequestForm() {
                             {fields.map((field, index) => (
                                 <div
                                     key={field.id}
-                                    className="bg-gradient-to-r from-brand-50/50 to-purple-50/50 rounded-xl p-5 border border-brand-100/50 animate-slide-up"
+                                    className="bg-gray-50 dark:bg-gray-900 rounded-xl p-5 border border-brand-100/50"
                                 >
                                     <div className="flex items-center justify-between mb-4">
                                         <span className="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-700 text-xs font-semibold">

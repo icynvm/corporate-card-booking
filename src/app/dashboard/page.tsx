@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
+import { ApprovalQueue, QUEUE_STATUS_LABELS } from "@/components/dashboard/ApprovalQueue";
 import { KPICard } from "@/components/ui/KPICard";
 import { RequestsTable } from "@/components/dashboard/RequestsTable";
 import { ReceiptUploadModal } from "@/components/dashboard/ReceiptUploadModal";
 import { SignedUploadModal } from "@/components/dashboard/SignedUploadModal";
-import { RequestRecord, STATUS_LABELS } from "@/lib/types";
+import type { RequestRecord } from "@/lib/types";
 import { ToastContainer, AlertSeverity } from "@/components/ui/MuiAlert";
+
+const formatBaht = new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format;
 
 export default function DashboardPage() {
     const [requests, setRequests] = useState<RequestRecord[]>([]);
@@ -19,6 +23,8 @@ export default function DashboardPage() {
     const [signedModalOpen, setSignedModalOpen] = useState(false);
     const [selectedRequest, setSelectedRequest] = useState<RequestRecord | null>(null);
     const [loading, setLoading] = useState(true);
+    const [loadFailed, setLoadFailed] = useState(false);
+    const [showTable, setShowTable] = useState(false);
     const [userRole, setUserRole] = useState<string>("");
 
     const [toasts, setToasts] = useState<{ id: string; message: string; severity: AlertSeverity }[]>([]);
@@ -43,14 +49,14 @@ export default function DashboardPage() {
     };
 
     const fetchRequests = async () => {
+        setLoadFailed(false);
         try {
             const res = await fetch("/api/requests");
-            if (res.ok) {
-                const data = await res.json();
-                setRequests(data);
-            }
+            if (!res.ok) throw new Error("Could not load requests");
+            const data = await res.json();
+            setRequests(data);
         } catch {
-            // No data
+            setLoadFailed(true);
         } finally {
             setLoading(false);
         }
@@ -87,16 +93,16 @@ export default function DashboardPage() {
 
     // KPI calculations
     const kpis = useMemo(() => {
-        const totalSpent = requests
+        const approvedBudget = requests
             .filter((r) => r.status === "APPROVED" || r.status === "COMPLETED")
             .reduce((sum, r) => sum + r.amount, 0);
         const pendingCount = requests.filter((r) => r.status === "PENDING_APPROVAL" || r.status === "DRAFT").length;
-        const monthlyCommitments = requests
+        const recurringBudget = requests
             .filter((r) => (r.billing_type === "MONTHLY" || r.billing_type === "YEARLY_MONTHLY") && (r.status === "APPROVED" || r.status === "COMPLETED"))
             .reduce((sum, r) => sum + r.amount, 0);
         const approvedCount = requests.filter((r) => r.status === "APPROVED").length;
 
-        return { totalSpent, pendingCount, monthlyCommitments, approvedCount };
+        return { approvedBudget, pendingCount, recurringBudget, approvedCount };
     }, [requests]);
 
     // Unique projects for filter
@@ -119,123 +125,93 @@ export default function DashboardPage() {
     };
 
     return (
-        <div className="space-y-8 relative">
+        <div lang="th" className="relative space-y-6">
             <ToastContainer toasts={toasts} removeToast={removeToast} />
 
-            <div>
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                    Dashboard
-                </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
-                    Overview of your requests and spending
-                </p>
+            <header className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h1 className="text-3xl">คิวคำขอใช้บัตร</h1>
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">ดูว่างานอยู่ขั้นตอนไหนและรายการใดยังต้องติดตาม</p>
+                </div>
+                <Link href="/request-form" className="btn-primary inline-flex items-center gap-2">
+                    <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                    สร้างคำขอ
+                </Link>
+            </header>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3 dark:border-gray-700">
+                <div role="group" aria-label="มุมมองคำขอ" className="flex gap-1">
+                    <button type="button" aria-pressed={!showTable} onClick={() => setShowTable(false)} className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 aria-pressed:bg-brand-50 aria-pressed:text-brand-800 dark:hover:bg-gray-800 dark:aria-pressed:bg-gray-800 dark:aria-pressed:text-brand-200">คิวอนุมัติ</button>
+                    <button type="button" aria-pressed={showTable} onClick={() => setShowTable(true)} className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 aria-pressed:bg-brand-50 aria-pressed:text-brand-800 dark:hover:bg-gray-800 dark:aria-pressed:bg-gray-800 dark:aria-pressed:text-brand-200">ตารางคำขอ</button>
+                </div>
+                {!loading && !loadFailed && <span aria-live="polite" className="text-sm text-gray-600 dark:text-gray-300">{filteredData.length} คำขอ</span>}
             </div>
 
-            {/* KPI Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <KPICard
-                    title="Total Spent"
-                    value={`THB ${kpis.totalSpent.toLocaleString()}`}
-                    subtitle="Approved & Completed"
-                    gradient="bg-gradient-to-br from-brand-500 to-purple-600"
-                    icon={
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="12" y1="1" x2="12" y2="23" />
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                        </svg>
-                    }
-                />
-                <KPICard
-                    title="Pending Approval"
-                    value={kpis.pendingCount}
-                    subtitle="Awaiting review"
-                    gradient="bg-gradient-to-br from-amber-400 to-orange-500"
-                    icon={
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="10" />
-                            <polyline points="12 6 12 12 16 14" />
-                        </svg>
-                    }
-                />
-                <KPICard
-                    title="Monthly Commitments"
-                    value={`THB ${kpis.monthlyCommitments.toLocaleString()}`}
-                    subtitle="Active recurring"
-                    gradient="bg-gradient-to-br from-emerald-500 to-teal-500"
-                    icon={
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                            <polyline points="17 6 23 6 23 12" />
-                        </svg>
-                    }
-                />
-                <KPICard
-                    title="Approved Requests"
-                    value={kpis.approvedCount}
-                    subtitle="Currently active"
-                    gradient="bg-gradient-to-br from-blue-500 to-cyan-500"
-                    icon={
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                    }
-                />
-            </div>
+            {showTable && !loading && !loadFailed && (
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    <KPICard title="วงเงินอนุมัติ" value={formatBaht(kpis.approvedBudget)} emphasis />
+                    <KPICard title="ฉบับร่างและรออนุมัติ" value={kpis.pendingCount.toLocaleString()} />
+                    <KPICard title="วงเงินรายการประจำ" value={formatBaht(kpis.recurringBudget)} />
+                    <KPICard title="คำขออนุมัติแล้ว" value={kpis.approvedCount.toLocaleString()} />
+                </div>
+            )}
 
-            {/* Filters */}
-            <div className="glass-card p-5">
-                <div className="flex flex-wrap items-center gap-4">
-                    <div className="flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-                        </svg>
-                        <span className="text-sm font-medium text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Filters:</span>
-                    </div>
+            <details className="glass-card p-4">
+                <summary className="cursor-pointer text-sm font-semibold">
+                    ตัวกรอง{(filterStatus || filterBilling || filterProject || filterStartDate || filterEndDate) && " · กำลังใช้ตัวกรอง"}
+                </summary>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
 
                     <select
+                        aria-label="โครงการ"
                         value={filterProject}
                         onChange={(e) => setFilterProject(e.target.value)}
                         className="select-field w-auto min-w-[180px]"
                     >
-                        <option value="">All Projects</option>
+                        <option value="">ทุกโครงการ</option>
                         {projects.map((name) => (
                             <option key={name} value={name}>{name}</option>
                         ))}
                     </select>
 
                     <select
+                        aria-label="สถานะ"
                         value={filterStatus}
                         onChange={(e) => setFilterStatus(e.target.value)}
                         className="select-field w-auto min-w-[150px]"
                     >
-                        <option value="">All Statuses</option>
-                        {Object.entries(STATUS_LABELS).map(([key, label]) => (
+                        <option value="">ทุกสถานะ</option>
+                        {Object.entries(QUEUE_STATUS_LABELS).map(([key, label]) => (
                             <option key={key} value={key}>{label}</option>
                         ))}
                     </select>
 
                     <select
+                        aria-label="รูปแบบการเรียกเก็บ"
                         value={filterBilling}
                         onChange={(e) => setFilterBilling(e.target.value)}
                         className="select-field w-auto min-w-[150px]"
                     >
-                        <option value="">All Billing Types</option>
-                        <option value="ONE_TIME">One-time</option>
-                        <option value="MONTHLY">Monthly</option>
-                        <option value="YEARLY">Yearly</option>
-                        <option value="YEARLY_MONTHLY">Yearly (Monthly)</option>
+                        <option value="">ทุกรูปแบบการเรียกเก็บ</option>
+                        <option value="ONE_TIME">ครั้งเดียว</option>
+                        <option value="MONTHLY">รายเดือน</option>
+                        <option value="YEARLY">รายปี</option>
+                        <option value="YEARLY_MONTHLY">รายปี (ชำระรายเดือน)</option>
                     </select>
 
-                    <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-800/50 p-1 rounded-xl border border-gray-100 dark:border-gray-700">
+                    <div className="flex max-w-full flex-wrap items-center gap-2 rounded-lg border px-2 py-1 dark:border-gray-700">
+                        <span className="text-xs text-gray-600 dark:text-gray-300">วันที่สร้าง</span>
                         <input
                             type="date"
+                            aria-label="วันที่สร้างตั้งแต่"
                             value={filterStartDate}
                             onChange={(e) => setFilterStartDate(e.target.value)}
                             className="bg-transparent text-xs font-medium text-gray-600 dark:text-gray-300 border-none focus:ring-0 px-2 py-1"
                         />
-                        <span className="text-[10px] font-bold text-gray-400 uppercase">to</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-300">ถึง</span>
                         <input
                             type="date"
+                            aria-label="วันที่สร้างถึง"
                             value={filterEndDate}
                             onChange={(e) => setFilterEndDate(e.target.value)}
                             className="bg-transparent text-xs font-medium text-gray-600 dark:text-gray-300 border-none focus:ring-0 px-2 py-1"
@@ -244,6 +220,7 @@ export default function DashboardPage() {
 
                     {(filterStatus || filterBilling || filterProject || filterStartDate || filterEndDate) && (
                         <button
+                            type="button"
                             onClick={() => {
                                 setFilterStatus("");
                                 setFilterBilling("");
@@ -253,11 +230,11 @@ export default function DashboardPage() {
                             }}
                             className="text-xs text-brand-500 hover:text-brand-700 font-medium transition-colors"
                         >
-                            Clear All
+                            ล้างตัวกรอง
                         </button>
                     )}
                 </div>
-            </div>
+            </details>
 
             {/* Requests Table */}
             {loading ? (
@@ -266,10 +243,17 @@ export default function DashboardPage() {
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 text-sm">Loading requests...</p>
+                    <p role="status" className="text-sm text-gray-600 dark:text-gray-300">กำลังโหลดคำขอ…</p>
                 </div>
-            ) : (
+            ) : loadFailed ? (
+                <div className="glass-card space-y-3 p-6 text-center">
+                    <p role="alert" className="text-sm">โหลดคำขอไม่สำเร็จ</p>
+                    <button type="button" className="btn-secondary" onClick={() => { setLoading(true); fetchRequests(); }}>ลองอีกครั้ง</button>
+                </div>
+            ) : showTable ? (
                 <RequestsTable data={filteredData} onUploadReceipt={handleUploadReceipt} onUploadSigned={handleUploadSigned} userRole={userRole} />
+            ) : (
+                <ApprovalQueue requests={filteredData} />
             )}
 
             {/* Receipt Upload Modal */}
@@ -293,7 +277,7 @@ export default function DashboardPage() {
                 request={selectedRequest}
                 onSuccess={() => {
                     fetchRequests(); // Refresh data on success
-                    addToast("Signed file uploaded successfully!", "success");
+                    addToast("อัปโหลดเอกสารลงนามแล้ว", "success");
                 }}
             />
         </div>

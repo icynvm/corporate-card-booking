@@ -154,10 +154,10 @@ export default function EventMasterPage() {
         <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                        Event ID <span className="gradient-text">Management</span>
+                    <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                        Event ID Management
                     </h1>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-gray-500 dark:text-gray-300">
                         Manage standardized Event IDs and their default Account Codes.
                     </p>
                 </div>
@@ -176,12 +176,12 @@ export default function EventMasterPage() {
             </div>
 
             {isAdding && (
-                <div className="mb-8 animate-slide-down">
+                <div className="mb-8">
                     <GlassCard>
                         <h2 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-100">Add Event Mapping</h2>
                         <form onSubmit={handleAddEvent} className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="label-text text-[10px] uppercase font-bold text-gray-400">Event ID</label>
+                                <label className="label-text text-xs uppercase font-semibold text-gray-400">Event ID</label>
                                 <input
                                     type="text"
                                     required
@@ -192,7 +192,7 @@ export default function EventMasterPage() {
                                 />
                             </div>
                             <div>
-                                <label className="label-text text-[10px] uppercase font-bold text-gray-400">Description</label>
+                                <label className="label-text text-xs uppercase font-semibold text-gray-400">Description</label>
                                 <input
                                     type="text"
                                     className="input-field"
@@ -220,10 +220,10 @@ export default function EventMasterPage() {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-gray-100 dark:border-gray-800/50">
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Event ID</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Description</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Event ID</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Description</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Status</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-gray-800/50">
@@ -242,7 +242,7 @@ export default function EventMasterPage() {
                                             <td colSpan={4} className="px-6 py-4">
                                                 <form onSubmit={handleUpdate} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                                                     <div>
-                                                        <label className="label-text text-[10px] uppercase font-bold text-gray-400">Event ID</label>
+                                                        <label className="label-text text-xs uppercase font-semibold text-gray-400">Event ID</label>
                                                         <input
                                                             type="text"
                                                             required
@@ -252,7 +252,7 @@ export default function EventMasterPage() {
                                                         />
                                                     </div>
                                                     <div>
-                                                        <label className="label-text text-[10px] uppercase font-bold text-gray-400">Description</label>
+                                                        <label className="label-text text-xs uppercase font-semibold text-gray-400">Description</label>
                                                         <input
                                                             type="text"
                                                             className="input-field"
@@ -261,7 +261,7 @@ export default function EventMasterPage() {
                                                         />
                                                     </div>
                                                     <div className="flex flex-col gap-2">
-                                                        <label className="label-text text-[10px] uppercase font-bold text-gray-400">Status</label>
+                                                        <label className="label-text text-xs uppercase font-semibold text-gray-400">Status</label>
                                                         <div className="flex items-center gap-2 h-[42px]">
                                                             <input
                                                                  type="checkbox"
@@ -283,9 +283,9 @@ export default function EventMasterPage() {
                                                  <td className="px-6 py-4 text-gray-900 dark:text-gray-100 font-medium">
                                                      {event.event_id}
                                                  </td>
-                                                 <td className="px-6 py-4 text-gray-500 dark:text-gray-400 text-sm">{event.description || "-"}</td>
+                                                 <td className="px-6 py-4 text-gray-500 dark:text-gray-300 text-sm">{event.description || "-"}</td>
                                                  <td className="px-6 py-4">
-                                                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${event.is_active ?? true ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>
+                                                     <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${event.is_active ?? true ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>
                                                          {event.is_active ?? true ? "Active" : "Inactive / Old"}
                                                      </span>
                                                  </td>

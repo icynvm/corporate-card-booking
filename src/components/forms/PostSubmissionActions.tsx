@@ -84,7 +84,7 @@ export function PostSubmissionActions({ formData }: PostSubmissionActionsProps) 
     };
 
     return (
-        <div className="max-w-2xl mx-auto animate-slide-up">
+        <div className="max-w-2xl mx-auto">
             {/* Success Header */}
             <div className="text-center mb-8">
                 <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
@@ -92,45 +92,45 @@ export function PostSubmissionActions({ formData }: PostSubmissionActionsProps) 
                         <polyline points="20 6 9 17 4 12" />
                     </svg>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                    Request <span className="gradient-text">Submitted!</span>
+                <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                    Request submitted
                 </h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-gray-300">
                     Your card request has been recorded successfully.
                 </p>
             </div>
 
             {/* Request Summary */}
             <GlassCard className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-4">Request Summary</h3>
+                <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-4">Request Summary</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Requester</span>
+                        <span className="text-gray-400 dark:text-gray-300">Requester</span>
                         <p className="font-medium text-gray-700 dark:text-gray-200">{formData.fullName}</p>
                     </div>
                     <div>
-                        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Team</span>
+                        <span className="text-gray-400 dark:text-gray-300">Team</span>
                         <p className="font-medium text-gray-700 dark:text-gray-200">{formData.department}</p>
                     </div>
                     <div>
-                        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Amount</span>
+                        <span className="text-gray-400 dark:text-gray-300">Amount</span>
                         <p className="font-medium text-gray-700 dark:text-gray-200">
                             THB {formData.amount.toLocaleString()}
                         </p>
                     </div>
                     <div>
-                        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Billing Type</span>
+                        <span className="text-gray-400 dark:text-gray-300">Billing Type</span>
                         <p className="font-medium text-gray-700 dark:text-gray-200">
                             {formData.billingType.replace("_", " ")}
                         </p>
                     </div>
                     <div className="col-span-2">
-                        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Objective</span>
+                        <span className="text-gray-400 dark:text-gray-300">Objective</span>
                         <p className="font-medium text-gray-700 dark:text-gray-200">{formData.objective}</p>
                     </div>
                     {formData.promotionalChannels && formData.promotionalChannels.length > 0 && (
                         <div className="col-span-2">
-                            <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Channels</span>
+                            <span className="text-gray-400 dark:text-gray-300">Channels</span>
                             <div className="flex flex-wrap gap-2 mt-1">
                                 {formData.promotionalChannels.map((ch) => (
                                     <span key={ch.channel} className="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600 text-xs font-medium">
@@ -141,12 +141,12 @@ export function PostSubmissionActions({ formData }: PostSubmissionActionsProps) 
                         </div>
                     )}
                 </div>
-                <p className="text-[10px] text-gray-300 text-right mt-3">Build Check: 2026-03-16</p>
+                <p className="text-xs text-gray-300 text-right mt-3">Build Check: 2026-03-16</p>
             </GlassCard>
 
             {/* Action Buttons */}
             <GlassCard>
-                <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-4">Next Steps</h3>
+                <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-4">Next Steps</h3>
                 <div className="flex flex-col gap-3">
                     <button
                         onClick={handleDownloadPdf}
@@ -168,7 +168,7 @@ export function PostSubmissionActions({ formData }: PostSubmissionActionsProps) 
                         {isDownloading ? "Generating..." : "Download PDF"}
                     </button>
 
-                    <p className="text-xs text-center text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-2">
+                    <p className="text-xs text-center text-gray-400 dark:text-gray-300 mt-2">
                         You can track your request and send it to your manager for approval from the 
                         <a href="/my-requests" className="text-brand-600 font-semibold ml-1 hover:underline">My Requests</a> page.
                     </p>

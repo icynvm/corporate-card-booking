@@ -66,7 +66,7 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    <p className="text-gray-400 dark:text-gray-500 text-sm">Loading request details...</p>
+                    <p className="text-gray-400 dark:text-gray-300 text-sm">Loading request details...</p>
                 </GlassCard>
             </div>
         )
@@ -179,12 +179,12 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
             <ToastContainer toasts={toasts} removeToast={removeToast} />
             
             <div className="flex items-center gap-3 mb-2">
-                <button onClick={() => router.back()} className="p-2 -ml-2 rounded-full hover:bg-gray-100 dark:bg-gray-800/80 transition-colors text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:text-gray-300">
+                <button onClick={() => router.back()} className="p-2 -ml-2 rounded-full hover:bg-gray-100 dark:bg-gray-800/80 transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-300">
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                        Request <span className="gradient-text">{request.req_id}</span>
+                    <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
+                        Request <span className="font-mono text-[0.9em]">{request.req_id}</span>
                     </h1>
                 </div>
             </div>
@@ -198,18 +198,18 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                                 {STATUS_LABELS[request.status] || request.status}
                             </span>
                             {request.status === "APPROVED" && request.approval_file_url && (
-                                <span className="px-3 py-1 rounded-full text-[10px] font-semibold bg-purple-100 text-purple-700 border border-purple-200">
+                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 border border-purple-200">
                                     Signed Document
                                 </span>
                             )}
-                            <span className="text-sm font-bold text-brand-600 px-3 py-1 bg-brand-50 rounded-full border border-brand-100">
+                            <span className="text-sm font-semibold text-brand-600 px-3 py-1 bg-brand-50 rounded-full border border-brand-100">
                                 THB {request.amount?.toLocaleString()}
                             </span>
-                            <span className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase font-semibold tracking-wider px-2 border-l border-gray-200">
+                            <span className="text-xs text-gray-500 dark:text-gray-300 font-semibold px-2 border-l border-gray-200">
                                 {getBillingLabel(request.billing_type)}
                             </span>
                             {request.credit_card_no && (
-                                <span className="text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-lg border border-brand-100 flex items-center gap-1">
+                                <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-lg border border-brand-100 flex items-center gap-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                                     Card: {request.credit_card_no}
                                 </span>
@@ -217,7 +217,7 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                         </div>
                         
                         <div>
-                            <h3 className="font-bold text-gray-800 dark:text-gray-100 text-xl break-words">{request.project_name || "N/A"}</h3>
+                            <h3 className="font-semibold text-gray-800 dark:text-gray-100 text-xl break-words">{request.project_name || "N/A"}</h3>
                         </div>
 
                         {request.status === "CANCELLED" && (
@@ -307,7 +307,7 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                 </div>
 
                 {/* ─── Detailed Info section ─── */}
-                <div className="border-t border-gray-100 bg-gradient-to-b from-gray-50/80 to-white">
+                <div className="border-t border-gray-100 bg-gray-50 dark:bg-gray-900">
                     <div className="p-5 space-y-5">
                         
                         {/* Row 1: My Info + Project */}
@@ -315,23 +315,23 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                             {/* My Info */}
                             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 shadow-sm overflow-hidden">
                                 <div className="px-5 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 flex items-center gap-2">
-                                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider">Requester Information</h4>
+                                    <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-300">Requester Information</h4>
                                 </div>
                                 <div className="p-5 space-y-3 text-sm">
                                     <div className="flex flex-wrap justify-between gap-1">
-                                        <span className="text-gray-400 dark:text-gray-500 text-xs">Name</span>
+                                        <span className="text-gray-400 dark:text-gray-300 text-xs">Name</span>
                                         <span className="font-medium text-gray-800 dark:text-gray-100 text-sm break-all text-right">{request.full_name || request.profiles?.name || "N/A"}</span>
                                     </div>
                                     <div className="flex flex-wrap justify-between gap-1">
-                                        <span className="text-gray-400 dark:text-gray-500 text-xs">Department</span>
+                                        <span className="text-gray-400 dark:text-gray-300 text-xs">Department</span>
                                         <span className="font-medium text-gray-800 dark:text-gray-100 text-sm break-all text-right">{request.department || request.profiles?.department || "N/A"}</span>
                                     </div>
                                     <div className="flex flex-wrap justify-between gap-1">
-                                        <span className="text-gray-400 dark:text-gray-500 text-xs">Email</span>
+                                        <span className="text-gray-400 dark:text-gray-300 text-xs">Email</span>
                                         <span className="font-medium text-gray-800 dark:text-gray-100 text-sm break-all text-right">{request.email || "N/A"}</span>
                                     </div>
                                     <div className="flex flex-wrap justify-between gap-1">
-                                        <span className="text-gray-400 dark:text-gray-500 text-xs">Contact</span>
+                                        <span className="text-gray-400 dark:text-gray-300 text-xs">Contact</span>
                                         <span className="font-medium text-gray-800 dark:text-gray-100 text-sm break-all text-right">{request.contact_no || "N/A"}</span>
                                     </div>
                                 </div>
@@ -340,27 +340,27 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                             {/* Project Details */}
                             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 shadow-sm overflow-hidden">
                                 <div className="px-5 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100">
-                                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider">Project Details</h4>
+                                    <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-300">Project Details</h4>
                                 </div>
                                 <div className="p-5 space-y-3 text-sm">
                                     <div>
-                                        <span className="text-gray-400 dark:text-gray-500 text-xs block mb-1">Objective</span>
+                                        <span className="text-gray-400 dark:text-gray-300 text-xs block mb-1">Objective</span>
                                         <p className="font-medium text-gray-800 dark:text-gray-100 text-sm break-words">{request.objective}</p>
                                     </div>
                                     <div className="pt-2 border-t border-gray-50 grid grid-cols-2 gap-4">
                                         <div>
-                                            <span className="text-gray-400 dark:text-gray-500 text-xs block mb-1">Start Date</span>
+                                            <span className="text-gray-400 dark:text-gray-300 text-xs block mb-1">Start Date</span>
                                             <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm">{fmtDate(request.start_date)}</p>
                                         </div>
                                         <div>
-                                            <span className="text-gray-400 dark:text-gray-500 text-xs block mb-1">End Date</span>
+                                            <span className="text-gray-400 dark:text-gray-300 text-xs block mb-1">End Date</span>
                                             <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm">{fmtDate(request.end_date)}</p>
                                         </div>
                                     </div>
                                     {(request.booking_date || request.effective_date) && (
                                         <div className="grid grid-cols-2 gap-4 pt-2 border-t border-gray-50">
                                             <div>
-                                                <span className="text-gray-400 dark:text-gray-500 text-xs block mb-1">Booking Date</span>
+                                                <span className="text-gray-400 dark:text-gray-300 text-xs block mb-1">Booking Date</span>
                                                 <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm">{fmtDate(request.booking_date)}</p>
                                             </div>
                                             <div>
@@ -371,30 +371,30 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                                     )}
                                     {((request.event_details && request.event_details.length > 0) || request.event_id) && (
                                         <div className="pt-2 border-t border-gray-50 flex flex-col gap-3">
-                                            <span className="text-gray-400 dark:text-gray-500 text-xs block">Event & Account Details</span>
+                                            <span className="text-gray-400 dark:text-gray-300 text-xs block">Event & Account Details</span>
                                             <div className="grid grid-cols-1 gap-2">
                                                 {(request.event_details && request.event_details.length > 0) ? (
                                                     request.event_details.map((ed, idx) => (
                                                         <div key={idx} className="flex justify-between items-center p-2.5 rounded-lg bg-gray-50/50 dark:bg-gray-900/10 border border-gray-100/50">
                                                             <div className="flex flex-col">
-                                                                <span className="text-[10px] text-gray-400 uppercase font-bold tracking-tight">Event (Master) ID</span>
-                                                                <span className="text-sm font-mono font-bold text-brand-600">{ed.reqId || ed.eventId}</span>
+                                                                <span className="text-xs text-gray-400 font-semibold">Event (Master) ID</span>
+                                                                <span className="text-sm font-mono font-semibold text-brand-600">{ed.reqId || ed.eventId}</span>
                                                             </div>
                                                             <div className="flex flex-col text-right">
-                                                                <span className="text-[10px] text-gray-400 uppercase font-bold tracking-tight">Account Code</span>
-                                                                <span className="text-sm font-mono font-bold text-gray-800">{ed.accountCode}</span>
+                                                                <span className="text-xs text-gray-400 font-semibold">Account Code</span>
+                                                                <span className="text-sm font-mono font-semibold text-gray-800">{ed.accountCode}</span>
                                                             </div>
                                                         </div>
                                                     ))
                                                 ) : (
                                                     <div className="flex justify-between items-center p-2.5 rounded-lg bg-gray-50/50 dark:bg-gray-900/10 border border-gray-100/50">
                                                         <div className="flex flex-col">
-                                                            <span className="text-[10px] text-gray-400 uppercase font-bold tracking-tight">Event (Master) ID</span>
-                                                            <span className="text-sm font-mono font-bold text-brand-600">{request.event_id}</span>
+                                                            <span className="text-xs text-gray-400 font-semibold">Event (Master) ID</span>
+                                                            <span className="text-sm font-mono font-semibold text-brand-600">{request.event_id}</span>
                                                         </div>
                                                         <div className="flex flex-col text-right">
-                                                            <span className="text-[10px] text-gray-400 uppercase font-bold tracking-tight">Account Code</span>
-                                                            <span className="text-sm font-mono font-bold text-gray-800">{request.account_code || "N/A"}</span>
+                                                            <span className="text-xs text-gray-400 font-semibold">Account Code</span>
+                                                            <span className="text-sm font-mono font-semibold text-gray-800">{request.account_code || "N/A"}</span>
                                                         </div>
                                                     </div>
                                                 )}
@@ -403,7 +403,7 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                                     )}
                                     {request.credit_card_no && (
                                         <div className="pt-2 border-t border-gray-50">
-                                            <span className="text-gray-400 dark:text-gray-500 text-xs block mb-1">Corporate Card No</span>
+                                            <span className="text-gray-400 dark:text-gray-300 text-xs block mb-1">Corporate Card No</span>
                                             <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm font-mono">{request.credit_card_no}</p>
                                         </div>
                                     )}
@@ -416,7 +416,7 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                             <div className="bg-white dark:bg-gray-800 rounded-xl border border-amber-100 shadow-sm overflow-hidden">
                                 <div className="px-5 py-3 bg-amber-50 border-b border-amber-100 flex items-center gap-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                                    <h4 className="text-xs font-bold text-amber-600 uppercase tracking-wider">Admin Notes</h4>
+                                    <h4 className="text-xs font-semibold text-amber-600">Admin Notes</h4>
                                 </div>
                                 <div className="p-5">
                                     <p className="text-sm text-gray-800 dark:text-gray-100 whitespace-pre-wrap break-words leading-relaxed">{request.approval_notes}</p>
@@ -428,23 +428,23 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                         {request.promotional_channels && request.promotional_channels.length > 0 && (
                             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 shadow-sm overflow-hidden">
                                 <div className="px-5 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100">
-                                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider">Promotional Channels</h4>
+                                    <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-300">Promotional Channels</h4>
                                 </div>
                                 <div className="p-5">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                         {request.promotional_channels.map((chan: { channel: string; mediaAccountEmail: string; accessList: string }, idx: number) => (
                                             <div key={idx} className="bg-gray-50 dark:bg-gray-900/50/80 p-4 rounded-xl border border-gray-100 shadow-sm text-xs transition-colors hover:bg-gray-50 dark:bg-gray-900/50">
-                                                <div className="font-bold text-brand-600 text-sm mb-2 pb-2 border-b border-gray-200 flex justify-between items-center">
+                                                <div className="font-semibold text-brand-600 text-sm mb-2 pb-2 border-b border-gray-200 flex justify-between items-center">
                                                     <span className="break-words">{chan.channel}</span>
-                                                    <span className="px-2 py-0.5 bg-brand-50 rounded-md text-[10px] text-brand-500 flex-shrink-0">#{idx + 1}</span>
+                                                    <span className="px-2 py-0.5 bg-brand-50 rounded-md text-xs text-brand-500 flex-shrink-0">#{idx + 1}</span>
                                                 </div>
                                                 <div className="space-y-2">
                                                     <div>
-                                                        <span className="text-gray-400 dark:text-gray-500 uppercase text-[10px] block font-semibold tracking-wider">Account</span>
+                                                        <span className="text-gray-400 dark:text-gray-300 text-xs block font-semibold">Account</span>
                                                         <span className="text-gray-800 dark:text-gray-100 font-medium break-all">{chan.mediaAccountEmail || "N/A"}</span>
                                                     </div>
                                                     <div>
-                                                        <span className="text-gray-400 dark:text-gray-500 uppercase text-[10px] block font-semibold tracking-wider">Access</span>
+                                                        <span className="text-gray-400 dark:text-gray-300 text-xs block font-semibold">Access</span>
                                                         <span className="text-gray-800 dark:text-gray-100 font-medium break-all">{chan.accessList || "N/A"}</span>
                                                     </div>
                                                 </div>
@@ -459,7 +459,7 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                         {request.approval_file_url && (
                             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 shadow-sm overflow-hidden">
                                 <div className="px-5 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100">
-                                    <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider">Signed Approval Document</h4>
+                                    <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-300">Signed Approval Document</h4>
                                 </div>
                                 <div className="p-5 flex items-center gap-4 flex-wrap">
                                     <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center flex-shrink-0 border border-purple-100">
@@ -468,17 +468,17 @@ export default function RequestViewPage({ params }: { params: { id: string } }) 
                                         </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-bold text-gray-800 dark:text-gray-100 break-words mb-0.5">
+                                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 break-words mb-0.5">
                                             {request.approval_file_url.startsWith("data-ref:") ? request.approval_file_url.replace("data-ref:", "") : "Approval Document"}
                                         </p>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500">Official signed copy</p>
+                                        <p className="text-xs text-gray-500 dark:text-gray-300">Official signed copy</p>
                                     </div>
                                     {!request.approval_file_url.startsWith("data-ref:") && (
                                         <a
                                             href={request.approval_file_url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="px-4 py-2 rounded-lg text-xs font-bold bg-brand-50 text-brand-600 hover:bg-brand-100 hover:text-brand-700 transition-colors flex-shrink-0 shadow-sm"
+                                            className="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-50 text-brand-600 hover:bg-brand-100 hover:text-brand-700 transition-colors flex-shrink-0 shadow-sm"
                                         >
                                             View Document
                                         </a>

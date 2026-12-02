@@ -13,7 +13,7 @@ import {
     SortingState,
     ColumnFiltersState,
 } from "@tanstack/react-table";
-import { RequestRecord } from "@/lib/types";
+import { RequestRecord, STATUS_COLORS, STATUS_LABELS } from "@/lib/types";
 import { getOverdueMonths } from "@/lib/utils/receipt-utils";
 import SubProjectAllocation from "./SubProjectAllocation";
 import { isAfter, endOfDay, parseISO } from "date-fns";
@@ -56,7 +56,7 @@ const RowActions = ({ row, onUploadReceipt, onUploadSigned }: { row: RequestReco
             {canUploadSigned && (
                 <button
                     onClick={() => onUploadSigned(row)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-50 text-purple-600 border border-purple-200 hover:bg-purple-100 transition-all flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-50 text-purple-600 border border-purple-200 hover:bg-purple-100 transition-colors flex items-center gap-1.5"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -80,7 +80,7 @@ const RowActions = ({ row, onUploadReceipt, onUploadSigned }: { row: RequestReco
             {canUploadReceipt && (
                 <button
                     onClick={() => onUploadReceipt(row)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 ${latestReceipt
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 ${latestReceipt
                         ? "bg-brand-50 text-brand-600 border-brand-200"
                         : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 hover:border-brand-200 hover:text-brand-600"
                         }`}
@@ -124,7 +124,7 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
                     return (
                         <div className="text-xs text-gray-600 dark:text-gray-300">
                             {info.getValue() || "N/A"}
-                            {hasMultiple && <span className="ml-1 text-[10px] text-gray-400 font-normal">(+{row.event_details.length - 1})</span>}
+                            {hasMultiple && <span className="ml-1 text-xs text-gray-400 font-normal">(+{row.event_details.length - 1})</span>}
                         </div>
                     );
                 },
@@ -152,11 +152,11 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
                             </span>
                             {actual > 0 && (
                                 <div className="flex items-center gap-1.5 mt-0.5">
-                                    <span className={`text-[10px] font-bold ${isOverBudget ? "text-red-500" : "text-emerald-500"}`}>
+                                    <span className={`text-xs font-semibold ${isOverBudget ? "text-red-500" : "text-emerald-500"}`}>
                                         Actual: {actual.toLocaleString()}
                                     </span>
                                     {isOverBudget && (
-                                        <span className="px-1 py-0.5 rounded bg-red-100 text-red-700 text-[8px] font-black uppercase">
+                                        <span className="px-1 py-0.5 rounded bg-red-100 text-red-700 text-xs font-semibold uppercase">
                                             Over Budget
                                         </span>
                                     )}
@@ -203,28 +203,19 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
                     const endDate = row.end_date ? parseISO(row.end_date) : null;
                     const isPeriodEnded = endDate && isAfter(today, endOfDay(endDate));
 
-                    const className =
-                        status === "PENDING"
-                            ? "status-pending"
-                            : status === "APPROVED"
-                                ? "status-approved"
-                                : status === "REJECTED"
-                                    ? "status-rejected"
-                                    : "status-completed";
-                                    
                     return (
                         <div className="flex items-center gap-2">
                             <div className="flex flex-col gap-1">
-                                <span className={className}>{status}</span>
+                                <span className={`status-badge ${STATUS_COLORS[status] || "status-completed"}`}>{STATUS_LABELS[status] || status}</span>
                                 {isPeriodEnded && (
-                                    <span className="px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[9px] font-bold uppercase tracking-tight w-fit">
-                                        Period Ended
+                                    <span className="px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-xs font-semibold w-fit">
+                                        Period ended
                                     </span>
                                 )}
                             </div>
                             {isWarning && (
                                 <div 
-                                    className="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 animate-pulse cursor-help"
+                                    className="flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-600 cursor-help"
                                     title={`Overdue Receipts: ${overdueMonths.join(", ")}`}
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -241,7 +232,7 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
             columnHelper.accessor("created_at", {
                 header: "Date",
                 cell: (info) => (
-                    <span className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                    <span className="text-xs text-gray-500 dark:text-gray-300">
                         {new Date(info.getValue()).toLocaleDateString("en-GB", {
                             day: "2-digit",
                             month: "short",
@@ -308,10 +299,10 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
     return (
         <div className="glass-card overflow-hidden">
             <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100/50 bg-gray-50/50 dark:bg-gray-800/20">
-                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200">Requests List</h3>
+                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200">Request history</h3>
                 <button
                     onClick={handleExportCSV}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-100 transition-all"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 transition-colors"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -330,7 +321,7 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
                                 {headerGroup.headers.map((header) => (
                                     <th
                                         key={header.id}
-                                        className="px-5 py-4 text-left text-xs font-semibold text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-600 dark:text-gray-300 transition-colors"
+                                        className="px-5 py-4 text-left text-xs font-semibold text-gray-400 cursor-pointer hover:text-gray-600 dark:text-gray-300 transition-colors"
                                         onClick={header.column.getToggleSortingHandler()}
                                     >
                                         <div className="flex items-center gap-1">
@@ -357,7 +348,7 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
                                             <polyline points="14,2 14,8 20,8" />
                                         </svg>
                                     </div>
-                                    <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">No requests found</p>
+                                    <p className="text-sm text-gray-400 dark:text-gray-300">No requests found</p>
                                 </td>
                             </tr>
                         ) : (
@@ -378,35 +369,33 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
             {/* Mobile View */}
             <div className="md:hidden space-y-4 px-4 pt-4 pb-2">
                 {table.getRowModel().rows.length === 0 ? (
-                    <p className="text-center text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 py-8 text-sm">No requests found</p>
+                    <p className="text-center text-gray-400 dark:text-gray-300 py-8 text-sm">No requests found</p>
                 ) : (
                     table.getRowModel().rows.map((row) => (
                         <div key={row.original.id} className="glass-card-hover p-4 space-y-3 relative border border-gray-100/50 rounded-xl bg-white dark:bg-gray-800 shadow-sm">
                             <div className="flex justify-between items-center">
                                 <Link
                                     href={`/request/${row.original.id}`}
-                                    className="font-mono text-xs font-bold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
+                                    className="font-mono text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
                                     {row.original.req_id}
                                 </Link>
-                                <span className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                                <span className="text-xs text-gray-400 dark:text-gray-300">
                                     {new Date(row.original.created_at).toLocaleDateString("en-GB", { day: '2-digit', month: 'short' })}
                                 </span>
                             </div>
                             <div>
-                                <span className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider block mb-0.5">Project</span>
+                                <span className="text-xs text-gray-400 dark:text-gray-300 block mb-0.5">Project</span>
                                 <p className="text-sm font-medium text-gray-700 dark:text-gray-200 truncate">{row.original.project_name || "N/A"}</p>
                             </div>
                             <div className="flex justify-between items-center">
                                 <div>
-                                    <span className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider block mb-0.5">Amount</span>
-                                    <p className="text-sm font-bold text-gray-800 dark:text-gray-100">THB {row.original.amount?.toLocaleString()}</p>
+                                    <span className="text-xs text-gray-400 dark:text-gray-300 block mb-0.5">Amount</span>
+                                    <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">THB {row.original.amount?.toLocaleString()}</p>
                                 </div>
-                                <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${row.original.status === "APPROVED" ? "bg-green-100 text-green-700" :
-                                        row.original.status === "PENDING" ? "bg-amber-100 text-amber-700" : "bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300"
-                                    }`}>
-                                    {row.original.status}
+                                <span className={`status-badge ${STATUS_COLORS[row.original.status] || "status-completed"}`}>
+                                    {STATUS_LABELS[row.original.status] || row.original.status}
                                 </span>
                             </div>
                             <div className="pt-2 border-t border-gray-100/50">
@@ -418,8 +407,8 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
             </div>
 
             <div className="flex items-center justify-between px-5 py-4 border-t border-gray-100/50">
-                <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">
-                    Showing {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1} to{" "}
+                <p className="text-xs text-gray-400 dark:text-gray-300">
+                    Showing {data.length === 0 ? 0 : table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1} to{" "}
                     {Math.min(
                         (table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize,
                         data.length
@@ -427,8 +416,8 @@ export function RequestsTable({ data, onUploadReceipt, onUploadSigned, userRole 
                     of {data.length} results
                 </p>
                 <div className="flex gap-2">
-                    <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-gray-800/80 border border-gray-200 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800 disabled:opacity-40 transition-all">Previous</button>
-                    <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-gray-800/80 border border-gray-200 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800 disabled:opacity-40 transition-all">Next</button>
+                    <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-gray-800/80 border border-gray-200 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800 disabled:opacity-40 transition-colors">Previous</button>
+                    <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-gray-800/80 border border-gray-200 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800 disabled:opacity-40 transition-colors">Next</button>
                 </div>
             </div>
         </div>

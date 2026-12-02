@@ -127,14 +127,14 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
     return (
         <Modal isOpen={isOpen} onClose={onClose} title={showMonthlyGrid ? "Upload Monthly Receipt" : "Upload Receipt"}>
             {uploaded ? (
-                <div className="text-center py-8 animate-slide-up">
+                <div className="text-center py-8">
                     <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <polyline points="20 6 9 17 4 12" />
                         </svg>
                     </div>
                     <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1">Receipt Uploaded!</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">The receipt has been submitted for verification.</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-300">The receipt has been submitted for verification.</p>
                 </div>
             ) : (
                 <div className="space-y-5">
@@ -142,13 +142,13 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                     {request && (
                         <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-4">
                             <div className="flex justify-between items-center text-sm">
-                                <span className="text-gray-400 dark:text-gray-500">Request</span>
+                                <span className="text-gray-400 dark:text-gray-300">Request</span>
                                 <span className="font-mono font-semibold text-brand-600">
                                     {request.event_id}
                                 </span>
                             </div>
                             <div className="flex justify-between items-center text-sm mt-1">
-                                <span className="text-gray-400 dark:text-gray-500">Amount</span>
+                                <span className="text-gray-400 dark:text-gray-300">Amount</span>
                                 <span className="text-gray-900 dark:text-gray-50 font-medium">
                                     THB {request.amount?.toLocaleString()}
                                 </span>
@@ -184,7 +184,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                                         <button
                                             key={mKey}
                                             onClick={() => setSelectedMonth(mKey)}
-                                            className={`flex flex-col items-center p-2 rounded-xl border transition-all relative ${isSelected
+                                            className={`flex flex-col items-center p-2 rounded-xl border transition-colors relative ${isSelected
                                                 ? "border-brand-500 bg-brand-50 shadow-sm"
                                                 : hasFiles
                                                     ? "border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50"
@@ -201,7 +201,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                                                     </svg>
                                                 </div>
                                             )}
-                                            <span className={`text-[10px] uppercase font-bold tracking-wider ${isSelected ? "text-brand-600" : isOverdue ? "text-red-600" : "text-gray-400 dark:text-gray-500"}`}>
+                                            <span className={`text-xs font-semibold ${isSelected ? "text-brand-600" : isOverdue ? "text-red-600" : "text-gray-400 dark:text-gray-300"}`}>
                                                 {monthLabel.slice(0, 3)}
                                             </span>
                                             <div className="mt-1 relative">
@@ -213,7 +213,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                                                             </svg>
                                                         </div>
                                                         {existingFiles.length > 1 && (
-                                                            <span className="absolute -top-1.5 -right-2 text-[8px] font-black text-emerald-700 bg-emerald-100 rounded-full w-3.5 h-3.5 flex items-center justify-center leading-none">
+                                                            <span className="absolute -top-1.5 -right-2 text-xs font-semibold text-emerald-700 bg-emerald-100 rounded-full w-3.5 h-3.5 flex items-center justify-center leading-none">
                                                                 {existingFiles.length}
                                                             </span>
                                                         )}
@@ -231,7 +231,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
 
                     {/* Selection Detail & Upload */}
                     {selectedMonth && (
-                        <div className="bg-brand-50/30 rounded-2xl p-5 border border-brand-100 animate-slide-up">
+                        <div className="bg-brand-50/30 rounded-2xl p-5 border border-brand-100">
                             <div className="mb-4">
                                 <h4 className="font-semibold text-gray-800 dark:text-gray-100 text-sm">
                                     {showMonthlyGrid && selectedMonth && !selectedMonth.startsWith("SINGLE")
@@ -246,7 +246,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                             <div className="mb-4">
                                 <label className="label-text block mb-1.5">Actual Amount Paid (THB)</label>
                                 <div className="relative">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs font-bold">THB</span>
+                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs font-semibold">THB</span>
                                     <input
                                         type="number"
                                         placeholder="0.00"
@@ -255,7 +255,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                                         onChange={(e) => setAmount(e.target.value)}
                                     />
                                 </div>
-                                <p className="text-[10px] text-gray-400 mt-1">Enter the exact amount charged on the credit card for this receipt.</p>
+                                <p className="text-xs text-gray-400 mt-1">Enter the exact amount charged on the credit card for this receipt.</p>
                             </div>
 
                             {/* Existing uploaded files list */}
@@ -286,22 +286,22 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                                                         <div className="flex-1 min-w-0">
                                                             <p className="text-xs font-medium text-gray-700 dark:text-gray-200 truncate">{displayName}</p>
                                                             <div className="flex items-center gap-2">
-                                                                <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                                                                <p className="text-xs text-gray-400 dark:text-gray-300">
                                                                     {receipt.status === "VERIFIED" ? "✓ Verified" : "Pending verification"}
                                                                 </p>
                                                                 {receipt.amount > 0 && (
-                                                                    <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                                                                    <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
                                                                         THB {receipt.amount.toLocaleString()}
                                                                     </span>
                                                                 )}
                                                             </div>
                                                         </div>
-                                                        <span className="text-[10px] font-bold text-gray-400 bg-gray-50 dark:bg-gray-900/50 px-1.5 py-0.5 rounded-md">#{idx + 1}</span>
+                                                        <span className="text-xs font-semibold text-gray-400 bg-gray-50 dark:bg-gray-900/50 px-1.5 py-0.5 rounded-md">#{idx + 1}</span>
                                                         <a
                                                             href={receipt.receipt_file_url}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="text-xs font-bold text-brand-600 hover:text-brand-700 hover:underline flex items-center gap-1 flex-shrink-0 px-2 py-1 rounded-lg hover:bg-brand-50 transition-colors"
+                                                            className="text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline flex items-center gap-1 flex-shrink-0 px-2 py-1 rounded-lg hover:bg-brand-50 transition-colors"
                                                         >
                                                             <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
                                                             View
@@ -316,7 +316,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
 
                             {/* File counter badge */}
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-xs text-gray-500 dark:text-gray-400">
+                                <span className="text-xs text-gray-500 dark:text-gray-300">
                                     {files.length} / {MAX_FILES} files selected
                                 </span>
                                 {files.length > 0 && (
@@ -343,7 +343,7 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">{f.name}</p>
-                                                <p className="text-xs text-gray-400 dark:text-gray-500">{(f.size / 1024 / 1024).toFixed(2)} MB</p>
+                                                <p className="text-xs text-gray-400 dark:text-gray-300">{(f.size / 1024 / 1024).toFixed(2)} MB</p>
                                             </div>
                                             <button
                                                 onClick={() => removeFile(idx)}
@@ -360,17 +360,17 @@ export function ReceiptUploadModal({ isOpen, onClose, request }: ReceiptUploadMo
                             {/* File Upload Dropzone */}
                             {files.length < MAX_FILES && (
                                 <div
-                                    className="border-2 border-dashed rounded-xl p-6 text-center transition-all cursor-pointer bg-white dark:bg-gray-800 border-gray-200 hover:border-brand-200"
+                                    className="border-2 border-dashed rounded-xl p-6 text-center transition-colors cursor-pointer bg-white dark:bg-gray-800 border-gray-200 hover:border-brand-200"
                                     onClick={() => document.getElementById("receipt-file")?.click()}
                                 >
                                     <div>
                                         <div className="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center mx-auto mb-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
                                         </div>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+                                        <p className="text-sm text-gray-500 dark:text-gray-300 font-medium">
                                             {files.length === 0 ? "Click to upload receipt" : "Click to add more files"}
                                         </p>
-                                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                                        <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">
                                             PDF, JPEG or PNG (max 2MB each · up to {MAX_FILES} files)
                                         </p>
                                     </div>

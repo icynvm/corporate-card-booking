@@ -91,7 +91,7 @@ export function ApprovalUploadModal({ isOpen, onClose, requestId, eventId, onSuc
                                 <img src={preview} alt="Preview" className="max-h-40 mx-auto rounded-lg" />
                             )}
                             <p className="text-sm font-medium text-gray-700 dark:text-gray-200">{file.name}</p>
-                            <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">{(file.size / 1024).toFixed(1)} KB</p>
+                            <p className="text-xs text-gray-400 dark:text-gray-300">{(file.size / 1024).toFixed(1)} KB</p>
                         </div>
                     ) : (
                         <div>
@@ -100,8 +100,8 @@ export function ApprovalUploadModal({ isOpen, onClose, requestId, eventId, onSuc
                                 <polyline points="17 8 12 3 7 8" />
                                 <line x1="12" y1="3" x2="12" y2="15" />
                             </svg>
-                            <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 font-medium">Click to upload signed approval</p>
-                            <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-1">PDF or Image (max 10MB)</p>
+                            <p className="text-sm text-gray-500 dark:text-gray-300 font-medium">Click to upload signed approval</p>
+                            <p className="text-xs text-gray-400 dark:text-gray-300 mt-1">PDF or Image (max 10MB)</p>
                         </div>
                     )}
                     <input

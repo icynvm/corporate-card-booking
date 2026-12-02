@@ -21,7 +21,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({
   <div className={`bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden ${className}`}>
     <div className={`px-4 py-2.5 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700 flex items-center gap-2 ${headerClassName}`}>
       {icon && <span className="flex-shrink-0">{icon}</span>}
-      <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+      <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-300">
         {title}
       </h4>
     </div>
@@ -50,7 +50,7 @@ export const DetailItem: React.FC<DetailItemProps> = ({
   if (horizontal) {
     return (
       <div className={`flex flex-wrap justify-between items-baseline gap-2 py-1 ${className}`}>
-        <span className="text-gray-400 dark:text-gray-500 text-xs font-medium">{label}</span>
+        <span className="text-gray-400 dark:text-gray-300 text-xs font-medium">{label}</span>
         <span className="text-gray-700 dark:text-gray-200 text-sm font-semibold break-all text-right">
           {value || "N/A"}
         </span>
@@ -60,7 +60,7 @@ export const DetailItem: React.FC<DetailItemProps> = ({
 
   return (
     <div className={`space-y-1 ${className}`}>
-      <span className="text-gray-400 dark:text-gray-500 text-xs font-medium block uppercase tracking-tight">
+      <span className="text-gray-400 dark:text-gray-300 text-xs font-medium block">
         {label}
       </span>
       <div className="text-gray-700 dark:text-gray-200 text-sm font-semibold">

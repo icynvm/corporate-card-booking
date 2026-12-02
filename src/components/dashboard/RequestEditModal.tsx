@@ -360,12 +360,12 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                 {/* 1. Requester Information */}
                 <section>
                     <div className="flex items-center gap-2 mb-4">
-                        <div className="w-7 h-7 rounded-lg bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xs font-bold shadow-sm">1</div>
-                        <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 tracking-tight">Requester Information</h3>
+                        <div className="w-7 h-7 rounded-lg bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xs font-semibold shadow-sm">1</div>
+                        <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 tracking-tight">Requester Information</h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5 flex-1">
-                            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest ml-1">Request ID (Read-only)</label>
+                            <label className="text-xs font-semibold text-gray-400 dark:text-gray-300 ml-1">Request ID (Read-only)</label>
                             <input
                                 value={requestId}
                                 disabled
@@ -373,39 +373,39 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest ml-1">Full Name</label>
+                            <label className="text-xs font-semibold text-gray-400 dark:text-gray-300 ml-1">Full Name</label>
                             <input
                                 value={fullName}
                                 onChange={(e: ChangeEvent<HTMLInputElement>) => setFullName(e.target.value)}
-                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all outline-none"
+                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors outline-none"
                                 placeholder="Staff Name"
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest ml-1">Team / Department</label>
+                            <label className="text-xs font-semibold text-gray-400 dark:text-gray-300 ml-1">Team / Department</label>
                             <input
                                 value={department}
                                 onChange={(e) => setDepartment(e.target.value)}
-                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all outline-none"
+                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors outline-none"
                                 placeholder="e.g. Creative Production"
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest ml-1">Contact No.</label>
+                            <label className="text-xs font-semibold text-gray-400 dark:text-gray-300 ml-1">Contact No.</label>
                             <input
                                 value={contactNo}
                                 onChange={(e) => setContactNo(e.target.value)}
-                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all outline-none"
+                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors outline-none"
                                 placeholder="0XX-XXX-XXXX"
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest ml-1">E-Mail Address</label>
+                            <label className="text-xs font-semibold text-gray-400 dark:text-gray-300 ml-1">E-Mail Address</label>
                             <input
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 type="email"
-                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all outline-none"
+                                className="w-full bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/50 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors outline-none"
                                 placeholder="email@company.com"
                             />
                         </div>
@@ -415,15 +415,15 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                 <section className="space-y-4 pt-4 border-t border-gray-100/50 dark:border-gray-800/30">
                     <div className="flex items-center gap-2 mb-1 px-1">
                         <div className="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.4)]"></div>
-                        <h3 className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Project & Budget</h3>
+                        <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-300">Project & Budget</h3>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Project Autocomplete & Quick Add */}
                         <div className="col-span-full md:col-span-1" ref={projectRef}>
-                            <label className="flex items-center justify-between text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">
+                            <label className="flex items-center justify-between text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">
                                 Project Name
-                                <button type="button" onClick={() => setIsAddingProject(!isAddingProject)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded ml-2">
+                                <button type="button" onClick={() => setIsAddingProject(!isAddingProject)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded ml-2">
                                     {isAddingProject ? "Cancel" : "+ New"}
                                 </button>
                             </label>
@@ -432,7 +432,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                     <input 
                                         type="text" 
                                         autoFocus
-                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none" 
+                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                         placeholder="Type new project name..." 
                                         value={newProjectName}
                                         onChange={(e) => setNewProjectName(e.target.value)}
@@ -449,7 +449,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                             setShowProjectDropdown(true);
                                         }}
                                         onFocus={() => setShowProjectDropdown(true)}
-                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none"
+                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                         placeholder="Search project..."
                                     />
                                     {showProjectDropdown && projectOptions.length > 0 && (
@@ -476,12 +476,12 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
 
                         {/* Amount */}
                         <div className="md:col-span-1">
-                            <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">Plan Budget (AED)</label>
+                            <label className="block text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">Plan Budget (AED)</label>
                             <input
                                 type="number"
                                 value={amount}
                                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAmount(e.target.value)}
-                                className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none"
+                                className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                 placeholder="0.00"
                             />
                         </div>
@@ -489,19 +489,19 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                         {/* Event & Account Details Section */}
                         <div className="col-span-full space-y-4 pt-2">
                             <div className="flex items-center justify-between">
-                                <h4 className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest px-1">Event & Account Details</h4>
+                                <h4 className="text-xs font-semibold text-gray-400 dark:text-gray-300 px-1">Event & Account Details</h4>
                                 <div className="flex gap-2">
-                                    <button type="button" onClick={() => setIsAddingEvent(!isAddingEvent)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded">
+                                    <button type="button" onClick={() => setIsAddingEvent(!isAddingEvent)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded">
                                         {isAddingEvent ? "Close Event Add" : "+ Quick Event"}
                                     </button>
-                                    <button type="button" onClick={() => setIsAddingAccount(!isAddingAccount)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded">
+                                    <button type="button" onClick={() => setIsAddingAccount(!isAddingAccount)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded">
                                         {isAddingAccount ? "Close Account Add" : "+ Quick Account"}
                                     </button>
                                 </div>
                             </div>
 
                             {isAddingEvent && (
-                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100 animate-slide-down">
+                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100">
                                     <input 
                                         type="text" 
                                         autoFocus
@@ -511,12 +511,12 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                         onChange={(e) => setNewEventId(e.target.value)}
                                         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleQuickAddEvent(); } }}
                                     />
-                                    <button type="button" onClick={handleQuickAddEvent} className="bg-brand-500 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold">Save</button>
+                                    <button type="button" onClick={handleQuickAddEvent} className="bg-brand-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Save</button>
                                 </div>
                             )}
 
                             {isAddingAccount && (
-                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100 animate-slide-down">
+                                <div className="flex gap-2 p-3 bg-brand-50/50 rounded-xl border border-brand-100">
                                     <input 
                                         type="text" 
                                         autoFocus
@@ -526,7 +526,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                         onChange={(e) => setNewAccountCode(e.target.value)}
                                         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleQuickAddAccount(); } }}
                                     />
-                                    <button type="button" onClick={handleQuickAddAccount} className="bg-brand-500 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold">Save</button>
+                                    <button type="button" onClick={handleQuickAddAccount} className="bg-brand-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Save</button>
                                 </div>
                             )}
 
@@ -544,11 +544,11 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                         )}
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <div className="space-y-1">
-                                                <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-tight ml-1">Event (Master) ID #{idx + 1}</label>
+                                                <label className="text-xs font-semibold text-gray-400 ml-1">Event (Master) ID #{idx + 1}</label>
                                                 <select
                                                     value={ed.eventId}
                                                     onChange={(e) => updateEventDetail(idx, "eventId", e.target.value)}
-                                                    className="w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-all"
+                                                    className="w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-colors"
                                                 >
                                                     <option value="">Select Event...</option>
                                                      {eventOptions.map((ev: EventMaster) => {
@@ -567,11 +567,11 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                                  </select>
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-tight ml-1">Account Code #{idx + 1}</label>
+                                                <label className="text-xs font-semibold text-gray-400 ml-1">Account Code #{idx + 1}</label>
                                                 <select
                                                     value={ed.accountCode}
                                                     onChange={(e) => updateEventDetail(idx, "accountCode", e.target.value)}
-                                                    className="w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-all"
+                                                    className="w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 outline-none transition-colors"
                                                 >
                                                     <option value="">Select Account...</option>
                                                     {accountOptions.map((acc: any) => (
@@ -586,7 +586,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                     <button 
                                         type="button" 
                                         onClick={addEventRow}
-                                        className="w-full py-2.5 border-2 border-dashed border-gray-100 dark:border-gray-800 rounded-xl text-[10px] font-bold text-gray-400 hover:border-brand-500 hover:text-brand-500 hover:bg-brand-50/10 transition-all flex items-center justify-center gap-2"
+                                        className="w-full py-2.5 border-2 border-dashed border-gray-100 dark:border-gray-800 rounded-xl text-xs font-semibold text-gray-400 hover:border-brand-500 hover:text-brand-500 hover:bg-brand-50/10 transition-colors flex items-center justify-center gap-2"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
                                         Add Another Event / Account Pair ({eventDetails.length}/20)
@@ -597,9 +597,9 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
 
                         {/* Credit Card No */}
                         <div className="col-span-full md:col-span-2">
-                            <label className="flex items-center justify-between text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">
+                            <label className="flex items-center justify-between text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">
                                 Credit Card No
-                                <button type="button" onClick={() => setIsAddingCard(!isAddingCard)} className="text-[10px] text-brand-600 font-bold hover:underline bg-brand-50 px-2 py-0.5 rounded ml-2">
+                                <button type="button" onClick={() => setIsAddingCard(!isAddingCard)} className="text-xs text-brand-600 font-semibold hover:underline bg-brand-50 px-2 py-0.5 rounded ml-2">
                                     {isAddingCard ? "Cancel" : "+ New"}
                                 </button>
                             </label>
@@ -608,14 +608,14 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                     <input 
                                         type="text" 
                                         autoFocus
-                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none" 
+                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                         placeholder="Name (e.g. AMEX)" 
                                         value={newCardName}
                                         onChange={(e) => setNewCardName(e.target.value)}
                                     />
                                     <input 
                                         type="text" 
-                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none" 
+                                        className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                         placeholder="Card No (e.g. 1234)" 
                                         value={newCardNo}
                                         onChange={(e) => setNewCardNo(e.target.value)}
@@ -627,7 +627,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                 <select
                                     value={creditCardNo}
                                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setCreditCardNo(e.target.value)}
-                                    className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none"
+                                    className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                 >
                                     <option value="">Select Corporate Card...</option>
                                     {cardOptions.map((card: any) => (
@@ -639,11 +639,11 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
 
                         {/* Objective */}
                         <div className="col-span-full">
-                            <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">Objective</label>
+                            <label className="block text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">Objective</label>
                             <textarea
                                 value={objective}
                                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setObjective(e.target.value)}
-                                className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none resize-none"
+                                className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none resize-none"
                                 rows={2}
                                 placeholder="Describe the campaign or purpose..."
                             />
@@ -652,11 +652,11 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                         {/* Periodicity & Dates */}
                         <div className="col-span-full grid grid-cols-2 sm:grid-cols-4 gap-4">
                             <div className="col-span-1">
-                                <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">Billing Periodicity</label>
+                                <label className="block text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">Billing Periodicity</label>
                                 <select
                                     value={billingType}
                                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setBillingType(e.target.value)}
-                                    className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none cursor-pointer"
+                                    className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none cursor-pointer"
                                 >
                                     <option value="ONE_TIME">One-time</option>
                                     <option value="MONTHLY">Monthly</option>
@@ -665,16 +665,16 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                 </select>
                             </div>
                             <div className="col-span-1">
-                                <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">Booking Date</label>
-                                <input type="date" value={bookingDate} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setBookingDate(e.target.value)} className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none" />
+                                <label className="block text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">Booking Date</label>
+                                <input type="date" value={bookingDate} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setBookingDate(e.target.value)} className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none" />
                             </div>
                             <div className="col-span-1">
-                                <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">Start Date</label>
-                                <input type="date" value={startDate} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setStartDate(e.target.value)} className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none" />
+                                <label className="block text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">Start Date</label>
+                                <input type="date" value={startDate} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setStartDate(e.target.value)} className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none" />
                             </div>
                             <div className="col-span-1">
-                                <label className="block text-[10px] font-semibold text-gray-400 dark:text-gray-500 mb-1.5 px-1 uppercase tracking-wider">End Date</label>
-                                <input type="date" value={endDate} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEndDate(e.target.value)} className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none" />
+                                <label className="block text-xs font-semibold text-gray-400 dark:text-gray-300 mb-1.5 px-1">End Date</label>
+                                <input type="date" value={endDate} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEndDate(e.target.value)} className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-2xl px-4 py-3 text-sm focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none" />
                             </div>
                         </div>
                     </div>
@@ -684,10 +684,10 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                 <section className="pt-4 border-t border-gray-100/50 dark:border-gray-800/30">
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-lg bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xs font-bold shadow-sm">3</div>
-                            <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 tracking-tight">Campaign Channels</h3>
+                            <div className="w-7 h-7 rounded-lg bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xs font-semibold shadow-sm">3</div>
+                            <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 tracking-tight">Campaign Channels</h3>
                         </div>
-                        <span className="text-[10px] font-medium px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-lg">
+                        <span className="text-xs font-medium px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-300 rounded-lg">
                             {promotionalChannels.length} Selected
                         </span>
                     </div>
@@ -700,8 +700,8 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                     key={channel}
                                     type="button"
                                     onClick={() => handleChannelToggle(channel)}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border
-                                    ${isChecked
+                                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 border
+ ${isChecked
                                             ? "bg-brand-50 border-brand-200 text-brand-700 shadow-sm"
                                             : "bg-white dark:bg-gray-800/30 border-gray-100 dark:border-gray-800/50 text-gray-500 hover:border-brand-100"}`}
                                 >
@@ -727,7 +727,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                     key={channel}
                                     type="button"
                                     onClick={() => handleChannelToggle(channel)}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border bg-brand-50 border-brand-200 text-brand-700 shadow-sm"
+                                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 border bg-brand-50 border-brand-200 text-brand-700 shadow-sm"
                                 >
                                     <div className="w-4 h-4 rounded border flex items-center justify-center transition-colors bg-brand-500 border-brand-500">
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -740,7 +740,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                         })}
 
                         {showCustomInput ? (
-                            <div className="flex items-center gap-2 animate-fade-in">
+                            <div className="flex items-center gap-2">
                                 <input
                                     type="text"
                                     className="input-field !py-1.5 !px-3 !text-sm w-32"
@@ -774,7 +774,7 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                             <button
                                 type="button"
                                 onClick={() => setShowCustomInput(true)}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border border-dashed border-gray-300 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:border-brand-500 hover:text-brand-500"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 border border-dashed border-gray-300 dark:border-gray-700 text-gray-400 dark:text-gray-300 hover:border-brand-500 hover:text-brand-500"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                                 Add Other
@@ -788,8 +788,8 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                             <div key={chan.channel} className="bg-gray-50/50 dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800/30 rounded-2xl p-4 animate-in slide-in-from-right-4 duration-300" style={{ animationDelay: `${idx * 50}ms` }}>
                                 <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100/50 dark:border-gray-800/30">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
-                                        <span className="text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-tight">{chan.channel}</span>
+                                        <div className="w-2 h-2 rounded-full bg-brand-500" />
+                                        <span className="text-xs font-semibold text-gray-700 dark:text-gray-200">{chan.channel}</span>
                                     </div>
                                     <button
                                         type="button"
@@ -801,20 +801,20 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div className="space-y-1.5">
-                                        <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider ml-1">Media Account / Email</label>
+                                        <label className="text-xs font-semibold text-gray-400 ml-1">Media Account / Email</label>
                                         <input
                                             value={chan.mediaAccountEmail}
                                             onChange={(e) => updateChannelDetail(idx, "mediaAccountEmail", e.target.value)}
-                                            className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none"
+                                            className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                             placeholder="Account ID or Email"
                                         />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider ml-1">Access List / UID</label>
+                                        <label className="text-xs font-semibold text-gray-400 ml-1">Access List / UID</label>
                                         <input
                                             value={chan.accessList}
                                             onChange={(e) => updateChannelDetail(idx, "accessList", e.target.value)}
-                                            className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 transition-all outline-none"
+                                            className="w-full bg-white dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800/50 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/10 focus:border-brand-500 transition-colors outline-none"
                                             placeholder="UIDs or Staff Names"
                                         />
                                     </div>
@@ -836,14 +836,14 @@ export function RequestEditModal({ isOpen, onClose, request, onSuccess }: Reques
                 <div className="flex justify-end gap-3 pt-6 border-t border-gray-100/50 dark:border-gray-800/30 mt-4">
                     <button
                         onClick={onClose}
-                        className="px-5 py-2.5 text-xs font-bold text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-all"
+                        className="px-5 py-2.5 text-xs font-semibold text-gray-500 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors"
                     >
                         Discard Changes
                     </button>
                     <button
                         onClick={handleSave}
                         disabled={saving}
-                        className="px-6 py-2.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-brand-500/20 rounded-xl flex items-center gap-2 disabled:opacity-50 active:scale-95 transition-all"
+                        className="px-6 py-2.5 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-lg rounded-xl flex items-center gap-2 disabled:opacity-50 active:scale-95 transition-colors"
                     >
                         {saving ? (
                             <>

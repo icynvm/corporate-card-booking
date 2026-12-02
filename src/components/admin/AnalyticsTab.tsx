@@ -122,17 +122,17 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                 : "All Time";
 
     return (
-        <div className="space-y-6 animate-slide-up">
+        <div className="space-y-6">
             {/* Date Range Picker */}
             <GlassCard className="!p-4 sm:!p-5">
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div>
-                            <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                                 Analysis Period
                             </h3>
-                            <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mt-0.5">{rangeLabel} ยท <span className="font-semibold text-brand-600">{filtered.length}</span> requests in range</p>
+                            <p className="text-xs text-gray-400 dark:text-gray-300 mt-0.5">{rangeLabel} ยท <span className="font-semibold text-brand-600">{filtered.length}</span> requests in range</p>
                         </div>
                         {/* Quick presets */}
                         <div className="flex flex-wrap gap-1.5">
@@ -145,7 +145,7 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                                     <button
                                         key={p.label}
                                         onClick={() => applyPreset(p.days)}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? "bg-brand-500 text-white shadow-md shadow-brand-200" : "bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-gray-200"}`}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${isActive ? "bg-brand-500 text-white shadow-md" : "bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-gray-200"}`}
                                     >
                                         {p.label}
                                     </button>
@@ -156,7 +156,7 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                     {/* Date Inputs */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
                         <div className="flex-1">
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mb-1">Start Date</label>
+                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-300 mb-1">Start Date</label>
                             <input
                                 type="date"
                                 value={startDate}
@@ -165,9 +165,9 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                                 max={endDate || undefined}
                             />
                         </div>
-                        <span className="hidden sm:block text-gray-300 font-bold pb-2.5">โ’</span>
+                        <span className="hidden sm:block text-gray-300 font-semibold pb-2.5">โ’</span>
                         <div className="flex-1">
-                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mb-1">End Date</label>
+                            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-300 mb-1">End Date</label>
                             <input
                                 type="date"
                                 value={endDate}
@@ -191,29 +191,29 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
             {/* Overview KPIs */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <GlassCard className="border-l-4 border-l-emerald-500 !p-5">
-                    <h3 className="text-xs font-bold text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Total Approved/Spent</h3>
-                    <p className="text-2xl font-black text-emerald-700">
+                    <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-300 mb-2">Total Approved/Spent</h3>
+                    <p className="text-2xl font-semibold text-emerald-700">
                         <span className="text-sm font-semibold mr-1">THB</span>
                         {stats.totalSpent.toLocaleString()}
                     </p>
                 </GlassCard>
                 <GlassCard className="border-l-4 border-l-amber-500 !p-5">
-                    <h3 className="text-xs font-bold text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Pending Value</h3>
-                    <p className="text-2xl font-black text-amber-700">
+                    <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-300 mb-2">Pending Value</h3>
+                    <p className="text-2xl font-semibold text-amber-700">
                         <span className="text-sm font-semibold mr-1">THB</span>
                         {stats.pendingAmount.toLocaleString()}
                     </p>
                 </GlassCard>
                 <GlassCard className="border-l-4 border-l-brand-500 !p-5">
-                    <h3 className="text-xs font-bold text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">Total Requests</h3>
-                    <p className="text-2xl font-black text-brand-700">{filtered.length}</p>
+                    <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-300 mb-2">Total Requests</h3>
+                    <p className="text-2xl font-semibold text-brand-700">{filtered.length}</p>
                 </GlassCard>
             </div>
 
             {/* Monthly Spend Trend */}
             {stats.monthlyData.length > 1 && (
                 <GlassCard className="!p-5">
-                    <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
                         Monthly Spend Trend
                     </h3>
@@ -222,14 +222,14 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                             const heightPct = (m.value / stats.maxMonthlyVal) * 100;
                             return (
                                 <div key={idx} className="flex-1 flex flex-col items-center gap-1 group" title={`${m.month}: THB ${m.value.toLocaleString()}`}>
-                                    <span className="text-[9px] font-bold text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <span className="text-xs font-semibold text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity">
                                         {(m.value / 1000).toFixed(0)}k
                                     </span>
                                     <div
-                                        className="w-full bg-gradient-to-t from-brand-500 to-brand-300 rounded-t-md transition-all duration-700 ease-out hover:from-brand-600 hover:to-brand-400"
+                                        className="w-full bg-brand-500 rounded-t-md transition-colors ease-out"
                                         style={{ height: `${Math.max(heightPct, 4)}%` }}
                                     />
-                                    <span className="text-[9px] text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 font-medium whitespace-nowrap">
+                                    <span className="text-xs text-gray-400 dark:text-gray-300 font-medium whitespace-nowrap">
                                         {new Date(m.month + "-01").toLocaleDateString("en-GB", { month: "short" })}
                                     </span>
                                 </div>
@@ -242,13 +242,13 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Custom CSS Bar Chart: Spend by Project */}
                 <GlassCard className="!p-5">
-                    <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-brand-500" />
                         Top Projects by Spend
                     </h3>
                     <div className="space-y-5">
                         {stats.topProjects.length === 0 ? (
-                            <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 text-sm text-center py-6">No project data in selected range</p>
+                            <p className="text-gray-400 dark:text-gray-300 text-sm text-center py-6">No project data in selected range</p>
                         ) : (
                             stats.topProjects.map((proj, idx) => {
                                 const percent = (proj.value / stats.maxProjectVal) * 100;
@@ -260,7 +260,7 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                                         </div>
                                         <div className="w-full h-2.5 bg-gray-100 dark:bg-gray-800/80 rounded-full overflow-hidden">
                                             <div
-                                                className="h-full bg-gradient-to-r from-brand-400 to-brand-600 rounded-full transition-all duration-1000 ease-out"
+                                                className="h-full bg-brand-600 rounded-full transition-colors ease-out"
                                                 style={{ width: `${percent}%` }}
                                             />
                                         </div>
@@ -273,7 +273,7 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
 
                 {/* Custom CSS Chart: Status Distribution */}
                 <GlassCard className="!p-5">
-                    <h3 className="text-sm font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-purple-500" />
                         Requests by Status
                     </h3>
@@ -289,13 +289,13 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                                 return (
                                     <div key={idx} className="flex items-center gap-4">
                                         <div className="w-32 flex-shrink-0">
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold block w-max ${baseClass}`}>
+                                            <span className={`px-2 py-0.5 rounded text-xs font-semibold block w-max ${baseClass}`}>
                                                 {status.replace("_", " ")}
                                             </span>
                                         </div>
                                         <div className="flex-1 h-3 bg-gray-100 dark:bg-gray-800/80 rounded-full overflow-hidden flex">
                                             <div
-                                                className={`h-full transition-all duration-1000 ease-out flex items-center justify-end pr-1 text-[8px] font-bold text-white shadow-inner bg-${colorName}-500`}
+                                                className={`h-full transition-colors ease-out flex items-center justify-end pr-1 text-xs font-semibold text-white shadow-inner bg-${colorName}-500`}
                                                 style={{
                                                     width: `${percent}%`,
                                                     backgroundColor: colorName === 'emerald' ? '#10b981' :
@@ -308,7 +308,7 @@ export function AnalyticsTab({ requests }: AnalyticsTabProps) {
                                                 }}
                                             />
                                         </div>
-                                        <div className="w-8 text-right text-xs font-bold text-gray-600 dark:text-gray-300">
+                                        <div className="w-8 text-right text-xs font-semibold text-gray-600 dark:text-gray-300">
                                             {count}
                                         </div>
                                     </div>

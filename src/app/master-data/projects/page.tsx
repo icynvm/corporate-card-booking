@@ -135,10 +135,10 @@ export default function ProjectMasterPage() {
         <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                        Projects <span className="gradient-text">Management</span>
+                    <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                        Projects Management
                     </h1>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-gray-500 dark:text-gray-300">
                         Manage defined promotional projects available for requests.
                     </p>
                 </div>
@@ -159,12 +159,12 @@ export default function ProjectMasterPage() {
             </div>
 
             {isAdding && (
-                <div className="mb-8 animate-slide-down">
+                <div className="mb-8">
                     <GlassCard>
                         <h2 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-100">Add New Project</h2>
                         <form onSubmit={handleAddProject} className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="md:col-span-2">
-                                <label className="label-text text-[10px] uppercase font-bold text-gray-400">Project Name</label>
+                                <label className="label-text text-xs uppercase font-semibold text-gray-400">Project Name</label>
                                 <input
                                     type="text"
                                     required
@@ -188,9 +188,9 @@ export default function ProjectMasterPage() {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-gray-100 dark:border-gray-800/50">
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Project Name</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Created At</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Project Name</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Created At</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-gray-800/50">
@@ -201,7 +201,7 @@ export default function ProjectMasterPage() {
                             ) : projects.length === 0 ? (
                                 <tr>
                                     <td colSpan={3} className="px-6 py-12 text-center text-gray-500">
-                                        <p className="text-lg font-medium text-gray-600 dark:text-gray-400">No projects found</p>
+                                        <p className="text-lg font-medium text-gray-600 dark:text-gray-300">No projects found</p>
                                     </td>
                                 </tr>
                             ) : (
@@ -211,7 +211,7 @@ export default function ProjectMasterPage() {
                                             <td colSpan={3} className="px-6 py-4">
                                                 <form onSubmit={handleUpdate} className="flex gap-4 items-end">
                                                     <div className="flex-1">
-                                                        <label className="label-text text-[10px] uppercase font-bold text-gray-400">Project Name</label>
+                                                        <label className="label-text text-xs uppercase font-semibold text-gray-400">Project Name</label>
                                                         <input
                                                             type="text"
                                                             required
@@ -234,7 +234,7 @@ export default function ProjectMasterPage() {
                                                         {project.project_name}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
+                                                <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-300">
                                                     {new Date(project.created_at).toLocaleDateString('en-GB')}
                                                 </td>
                                                 <td className="px-6 py-4 text-right">

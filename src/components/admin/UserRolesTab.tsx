@@ -99,17 +99,17 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
     }
 
     return (
-        <div className="space-y-4 animate-slide-up">
+        <div className="space-y-4">
             <GlassCard className="!p-0 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100">
                             <tr>
-                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase">Name</th>
-                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase">Email</th>
-                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase">Department</th>
-                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase">Role</th>
-                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 uppercase">Actions</th>
+                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Name</th>
+                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Email</th>
+                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Department</th>
+                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Role</th>
+                                <th className="px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -122,7 +122,7 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
                                         <p className="text-sm text-gray-600 dark:text-gray-300 truncate max-w-[200px]">{user.email}</p>
                                     </td>
                                     <td className="px-5 py-4">
-                                        <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">{user.department || "—"}</p>
+                                        <p className="text-xs text-gray-500 dark:text-gray-300">{user.department || "—"}</p>
                                     </td>
                                     <td className="px-5 py-4">
                                         <select
@@ -148,7 +148,7 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
                             ))}
                             {users.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="px-5 py-12 text-center text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 text-sm">
+                                    <td colSpan={4} className="px-5 py-12 text-center text-gray-400 dark:text-gray-300 text-sm">
                                         No users found.
                                     </td>
                                 </tr>
@@ -167,11 +167,11 @@ export function UserRolesTab({ addToast }: { addToast: (msg: string, sev: AlertS
                 title={`Reset Password for ${selectedUser?.name || "User"}`}
             >
                 <div className="space-y-4">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-gray-500 dark:text-gray-300">
                         Enter a new password for <strong>{selectedUser?.email}</strong>.
                     </p>
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-gray-500 uppercase tracking-wider">New Password</label>
+                        <label className="text-xs font-medium text-gray-500">New Password</label>
                         <input
                             type="password"
                             value={newPassword}

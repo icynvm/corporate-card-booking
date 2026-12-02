@@ -169,10 +169,10 @@ export default function MyRequestsPage() {
             <ToastContainer toasts={toasts} removeToast={removeToast} />
 
             <div>
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                    My <span className="gradient-text">Requests</span>
+                <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                    My Requests
                 </h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400">View and manage your submitted requests</p>
+                <p className="text-sm text-gray-500 dark:text-gray-300">View and manage your submitted requests</p>
             </div>
 
             {loading ? (
@@ -207,30 +207,30 @@ export default function MyRequestsPage() {
                                     <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <div className="flex items-center gap-3 mb-2 flex-wrap">
-                                                <span className="font-mono text-xs font-bold text-brand-600">
+                                                <span className="font-mono text-xs font-semibold text-brand-600">
                                                     {request.req_id || request.event_id}
                                                 </span>
-                                                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${STATUS_COLORS[request.status as RequestStatus] || "bg-gray-100 text-gray-600"}`}>
+                                                <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${STATUS_COLORS[request.status as RequestStatus] || "bg-gray-100 text-gray-600"}`}>
                                                     {STATUS_LABELS[request.status as RequestStatus] || request.status}
                                                 </span>
                                                 {request.approval_file_url && (
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 text-purple-700 border border-purple-200">
+                                                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 border border-purple-200">
                                                         Signed
                                                     </span>
                                                 )}
                                             </div>
-                                            <h3 className="font-bold text-gray-800 dark:text-gray-100 text-base mb-2 break-words">{request.project_name || "N/A"}</h3>
+                                            <h3 className="font-semibold text-gray-800 dark:text-gray-100 text-base mb-2 break-words">{request.project_name || "N/A"}</h3>
 
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 mb-4 p-3 bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-100">
                                                 <div className="flex flex-col gap-1">
-                                                    <span className="text-[10px] uppercase font-bold text-gray-400">Objective</span>
+                                                    <span className="text-xs uppercase font-semibold text-gray-400">Objective</span>
                                                     <span className="text-sm text-gray-700 dark:text-gray-200 break-words line-clamp-2">{request.objective}</span>
                                                 </div>
                                                 <div className="flex flex-col gap-1">
-                                                    <span className="text-[10px] uppercase font-bold text-gray-400">Budget Breakdown</span>
+                                                    <span className="text-xs uppercase font-semibold text-gray-400">Budget Breakdown</span>
                                                     <div className="flex items-center gap-2 flex-wrap">
-                                                        <span className="text-sm font-bold text-brand-600">THB {request.amount.toLocaleString()}</span>
-                                                        <span className="text-[10px] px-1.5 py-0.5 bg-brand-50 text-brand-600 rounded-md font-bold uppercase tracking-wider">
+                                                        <span className="text-sm font-semibold text-brand-600">THB {request.amount.toLocaleString()}</span>
+                                                        <span className="text-xs px-1.5 py-0.5 bg-brand-50 text-brand-600 rounded-md font-semibold">
                                                             {getBillingLabel(request.billing_type)}
                                                         </span>
                                                     </div>
@@ -240,7 +240,7 @@ export default function MyRequestsPage() {
                                             <div className="mt-3">
                                                 <button
                                                     onClick={() => toggleExpand(request.id)}
-                                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-sm ${isExpanded ? "bg-brand-50 text-brand-600 border border-brand-200" : "bg-gray-100 text-gray-600 border border-transparent"}`}
+                                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shadow-sm ${isExpanded ? "bg-brand-50 text-brand-600 border border-brand-200" : "bg-gray-100 text-gray-600 border border-transparent"}`}
                                                 >
                                                     {isExpanded ? "Collapse" : "Expand All Data"}
                                                     <svg xmlns="http://www.w3.org/2000/svg" className={`w-3.5 h-3.5 transition-transform ${isExpanded ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -306,7 +306,7 @@ export default function MyRequestsPage() {
 
                                     {/* Expanded Details */}
                                     {isExpanded && (
-                                        <div className="border-t border-gray-100 bg-gradient-to-b from-gray-50/80 to-white px-4 sm:px-5 py-5 space-y-5">
+                                        <div className="border-t border-gray-100 bg-gray-50 dark:bg-gray-900 px-4 sm:px-5 py-5 space-y-5">
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                 <InfoCard title="My Contact Info">
                                                     <DetailGrid>

@@ -135,10 +135,10 @@ export default function CreditCardMasterPage() {
         <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">
-                        Credit Card <span className="gradient-text">Management</span>
+                    <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                        Credit Card Management
                     </h1>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-gray-500 dark:text-gray-300">
                         Manage the master list of corporate credit cards.
                     </p>
                 </div>
@@ -157,7 +157,7 @@ export default function CreditCardMasterPage() {
             </div>
 
             {isAdding && (
-                <div className="mb-8 animate-slide-down">
+                <div className="mb-8">
                     <GlassCard>
                         <h2 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-100">Add Credit Card</h2>
                         <form onSubmit={handleAddCard} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -217,10 +217,10 @@ export default function CreditCardMasterPage() {
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-gray-100 dark:border-gray-800/50">
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Card Name</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Number</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Bank</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Card Name</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Number</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500">Bank</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-gray-800/50">
@@ -286,13 +286,13 @@ export default function CreditCardMasterPage() {
                                             <>
                                                 <td className="px-6 py-4">
                                                     <div className="font-medium text-gray-900 dark:text-gray-100">{card.card_name}</div>
-                                                    <div className="text-[10px] text-gray-400">{card.description}</div>
+                                                    <div className="text-xs text-gray-400">{card.description}</div>
                                                 </td>
-                                                <td className="px-6 py-4 text-gray-600 dark:text-gray-400 font-mono tracking-wider">
+                                                <td className="px-6 py-4 text-gray-600 dark:text-gray-300 font-mono tracking-wider">
                                                     {card.card_no}
                                                 </td>
-                                                <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
-                                                    <span className="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-[10px] font-bold">
+                                                <td className="px-6 py-4 text-gray-500 dark:text-gray-300">
+                                                    <span className="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-xs font-semibold">
                                                         {card.bank || "N/A"}
                                                     </span>
                                                 </td>

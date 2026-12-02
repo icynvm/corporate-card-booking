@@ -19,8 +19,8 @@ function ApprovalResultContent() {
     const isInfo = status === "info";
 
     return (
-        <div className="flex items-center justify-center min-h-[80vh]">
-            <div className="max-w-md w-full animate-slide-up">
+        <div className="flex min-h-screen items-center justify-center p-4">
+            <div className="max-w-md w-full">
                 <GlassCard className="text-center">
                     {/* Icon */}
                     <div
@@ -58,7 +58,7 @@ function ApprovalResultContent() {
                     </div>
 
                     {/* Title */}
-                    <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
                         {isError
                             ? "Something Went Wrong"
                             : isInfo
@@ -69,7 +69,7 @@ function ApprovalResultContent() {
                     </h2>
 
                     {/* Message */}
-                    <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500 mb-6">
+                    <p className="text-sm text-gray-500 dark:text-gray-300 mb-6">
                         {isError || isInfo
                             ? message
                             : isApproved
@@ -81,11 +81,11 @@ function ApprovalResultContent() {
                     {!isError && !isInfo && amount && (
                         <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-4 mb-6 text-sm">
                             <div className="flex justify-between">
-                                <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Event ID</span>
+                                <span className="text-gray-400 dark:text-gray-300">Event ID</span>
                                 <span className="font-semibold text-gray-700 dark:text-gray-200">{eventId}</span>
                             </div>
                             <div className="flex justify-between mt-2">
-                                <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 dark:text-gray-500">Amount</span>
+                                <span className="text-gray-400 dark:text-gray-300">Amount</span>
                                 <span className="font-semibold text-gray-700 dark:text-gray-200">
                                     THB {parseFloat(amount).toLocaleString()}
                                 </span>
